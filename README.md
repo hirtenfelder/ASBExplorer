@@ -1,151 +1,174 @@
 # JServiceBus Explorer
 
-MVP eines Azure-Service-Bus-Explorers in Java 25 / JavaFX, inspiriert vom
+MVP of an Azure Service Bus explorer in Java 25 / JavaFX, inspired by the
 [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
 ![JServiceBus Explorer](src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
-## Oberfläche
 
-Nach dem Start öffnet sich das Hauptfenster zusammen mit dem Verbindungsdialog. Links erscheint nach dem
-Verbinden der Baum mit Queues, Topics und Subscriptions (inkl. Filterfeld), rechts die Details der
-ausgewählten Entity mit Eigenschaften, Nachrichten und Dead-Letter-Queue.
+## Download
 
-Im Verbindungsdialog wird der **Connection String** eingetragen, entweder auf Namespace-Ebene oder auf eine
-einzelne Queue bzw. ein Topic beschränkt (`EntityPath=…`). Für beschränkte Connection Strings ohne
-Manage-Recht lassen sich zusätzlich der **Entity-Typ** und bekannte **Subscriptions** angeben. Mit
-**Verbindung merken** wird die Verbindung für den nächsten Start gespeichert.
+Ready-to-run JARs are available under
+[Releases](https://github.com/hirtenfelder/JServiceBusExplorer/releases/latest).
 
-![Hauptfenster mit Verbindungsdialog](jsbe.png)
+Current version **0.2.0**:
 
-## Starten
+| Platform | Download |
+|---|---|
+| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-0.2.0-mac-aarch64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-mac-aarch64.jar) |
+| macOS, Intel | [JServiceBusExplorer-0.2.0-mac-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-mac-x64.jar) |
+| Linux, x86-64 | [JServiceBusExplorer-0.2.0-linux-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-linux-x64.jar) |
+| Windows, x86-64 | [JServiceBusExplorer-0.2.0-win-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-win-x64.jar) |
+
+A Java 25 runtime is required (a JRE is sufficient), e.g. [Eclipse Temurin](https://adoptium.net/):
+
+```bash
+java -jar JServiceBusExplorer-0.2.0-mac-aarch64.jar
+```
+
+To find the right Mac JAR, run `uname -m` in a terminal: `arm64` → `mac-aarch64`, `x86_64` → `mac-x64`.
+More hints (e.g. if macOS blocks the JAR) under [Running a fat JAR](#running-a-fat-jar).
+
+## User interface
+
+After startup, the main window opens together with the connect dialog. Once connected, the tree on the
+left shows queues, topics and subscriptions (including a filter field); the right side shows the details
+of the selected entity with its properties, messages and dead-letter queue.
+
+In the connect dialog, enter the **connection string**, either at namespace level or limited to a single
+queue or topic (`EntityPath=…`). For limited connection strings without the Manage right you can also
+specify the **entity type** and known **subscriptions**. **Remember connection** saves the connection
+for the next start.
+
+![Main window with connect dialog](jsbe.png)
+
+## Running from source
 
 ```bash
 ./gradlew run
 ```
 
-In IntelliJ: `build.gradle.kts` als Gradle-Projekt laden und die Gradle-Task `application > run` ausführen.
+In IntelliJ: load `build.gradle.kts` as a Gradle project and run the Gradle task `application > run`.
 
-## Ausführbare JARs (Fat-JARs) bauen
+## Building executable JARs (fat JARs)
 
-Ein Fat-JAR enthält alle Abhängigkeiten (Azure SDK, JavaFX) und startet per `java -jar`. Weil JavaFX
-native Bibliotheken je Betriebssystem und Prozessor mitbringt, gibt es pro Plattform ein eigenes JAR.
-Alle Varianten lassen sich auf jedem System bauen, z.B. die Mac-JARs auch unter Linux.
+A fat JAR contains all dependencies (Azure SDK, JavaFX) and starts with `java -jar`. Because JavaFX ships
+native libraries per operating system and processor, there is a separate JAR per platform. All variants
+can be built on any system, e.g. the Mac JARs on Linux as well.
 
-**Voraussetzung zum Bauen:** JDK 25. Gradle selbst wird über den Wrapper (`./gradlew`) automatisch geladen.
+**Build requirement:** JDK 25. Gradle itself is downloaded automatically by the wrapper (`./gradlew`).
 
-### Alle Plattformen
+### All platforms
 
 ```bash
 ./gradlew fatJars
 ```
 
-### Einzelne Plattformen
+### Individual platforms
 
-| Plattform | Gradle-Task | Ergebnis in `build/libs/` |
+| Platform | Gradle task | Output in `build/libs/` |
 |---|---|---|
 | macOS, Apple Silicon (M1/M2/M3/M4) | `./gradlew fatJarMacAarch64` | `JServiceBusExplorer-<version>-mac-aarch64.jar` |
 | macOS, Intel | `./gradlew fatJarMacX64` | `JServiceBusExplorer-<version>-mac-x64.jar` |
 | Linux, x86-64 | `./gradlew fatJarLinux` | `JServiceBusExplorer-<version>-linux-x64.jar` |
 | Windows, x86-64 | `./gradlew fatJarWin` | `JServiceBusExplorer-<version>-win-x64.jar` |
 
-Mehrere Tasks lassen sich kombinieren, z.B. `./gradlew fatJarMacAarch64 fatJarMacX64 fatJarLinux`.
-In IntelliJ finden sich die Tasks im Gradle-Fenster unter **Tasks → distribution**.
+Tasks can be combined, e.g. `./gradlew fatJarMacAarch64 fatJarMacX64 fatJarLinux`.
+In IntelliJ, the tasks are listed in the Gradle tool window under **Tasks → distribution**.
 
-> Ein normales `./gradlew build` erzeugt nur das schlanke `JServiceBusExplorer-<version>.jar` ohne
-> Abhängigkeiten und ohne Startklasse – das ist **nicht** direkt ausführbar.
+> A plain `./gradlew build` only produces the slim `JServiceBusExplorer-<version>.jar` without
+> dependencies and without a main class – it is **not** directly executable.
 
-### Starten
+### Running a fat JAR
 
-Zum Ausführen genügt eine Java-25-Laufzeit (JRE oder JDK), z.B. [Eclipse Temurin](https://adoptium.net/).
+A Java 25 runtime (JRE or JDK) is sufficient, e.g. [Eclipse Temurin](https://adoptium.net/).
 
-**macOS** – zuerst die Architektur prüfen: `uname -m` liefert `arm64` (Apple Silicon → `mac-aarch64`)
-oder `x86_64` (Intel → `mac-x64`).
-
-```bash
-java -jar JServiceBusExplorer-0.1.0-mac-aarch64.jar
-```
-
-Blockiert macOS ein heruntergeladenes JAR, hilft:
-`xattr -d com.apple.quarantine JServiceBusExplorer-0.1.0-mac-aarch64.jar`
-
-**Linux** – benötigt eine grafische Oberfläche sowie GTK 3 und Pango (auf Desktop-Distributionen
-üblicherweise vorhanden, sonst z.B. `sudo apt install libgtk-3-0 libpango-1.0-0`):
+**macOS** – check the architecture first: `uname -m` prints `arm64` (Apple Silicon → `mac-aarch64`)
+or `x86_64` (Intel → `mac-x64`).
 
 ```bash
-java -jar JServiceBusExplorer-0.1.0-linux-x64.jar
+java -jar JServiceBusExplorer-0.2.0-mac-aarch64.jar
 ```
 
-Die Warnung `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` ist bei
-Fat-JARs normal und kann ignoriert werden.
+If macOS blocks a downloaded JAR, run:
+`xattr -d com.apple.quarantine JServiceBusExplorer-0.2.0-mac-aarch64.jar`
+
+**Linux** – requires a graphical desktop as well as GTK 3 and Pango (usually present on desktop
+distributions, otherwise e.g. `sudo apt install libgtk-3-0 libpango-1.0-0`):
+
+```bash
+java -jar JServiceBusExplorer-0.2.0-linux-x64.jar
+```
+
+The warning `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` is normal for
+fat JARs and can be ignored.
 
 ### Version
 
-Die Versionsnummer steht in `build.gradle.kts` (`version = "…"`) und erscheint im Dateinamen sowie im
-Info-Dialog.
+The version number is defined in `build.gradle.kts` (`version = "…"`) and appears in the file names and
+in the About dialog.
 
-## Funktionen
+## Features
 
-- Verbindung per Connection String auf Namespace-Ebene oder auf eine einzelne Queue/ein Topic
-  (`EntityPath=…`), optional in den Java Preferences gemerkt
-- Baumansicht mit Queues, Topics und Subscriptions inkl. Nachrichtenzähler (aktiv / DLQ), Filter
-- Eigenschaften und Laufzeitwerte jeder Entity sowie des Namespace
-- Queues, Topics und Subscriptions anlegen (inkl. SQL-Filter) und löschen
-- Regeln einer Subscription anzeigen, SQL-Regeln anlegen und löschen
-- Nachrichten senden: Body, Content Type, System-Properties, Application Properties, TTL,
-  verzögerte Zustellung, mehrere Kopien
-- Nachrichten und Dead-Letter-Nachrichten: Peek, Receive & Delete, ausgewählte löschen, Purge
-- Dead-Letter: ausgewählte oder alle Nachrichten resubmitten
-- Body-Anzeige mit JSON-Formatierung, Kopieren, „Als neue Nachricht senden“
+- Connect via connection string at namespace level or to a single queue/topic (`EntityPath=…`),
+  optionally saved in the Java preferences
+- Tree view of queues, topics and subscriptions including message counts (active / DLQ), filter
+- Properties and runtime information of every entity and of the namespace
+- Create (including SQL filter) and delete queues, topics and subscriptions
+- Show subscription rules, create and delete SQL rules
+- Send messages: body, content type, system properties, application properties, TTL,
+  delayed delivery, multiple copies
+- Messages and dead-letter messages: peek, receive & delete, delete selected, purge
+- Dead-letter queue: resubmit selected or all messages
+- Body view with JSON formatting, copy, “Send as new message”
 
-## Schlüssel ohne Manage-Recht
+## Keys without the Manage right
 
-Auch Namespace-Connection-Strings, deren SAS-Richtlinie nur **Send** und/oder **Listen** erlaubt, werden
-unterstützt. Queues und Topics können damit nicht aufgelistet werden; die App verbindet sich trotzdem und
-vorhandene Entities werden per Rechtsklick auf „Queues“/„Topics“ bzw. auf ein Topic → „Vorhandene …
-hinzufügen…“ eingetragen. Bei gemerkter Verbindung werden diese Einträge mitgespeichert.
+Namespace connection strings whose SAS policy only allows **Send** and/or **Listen** are supported as well.
+Queues and topics cannot be listed with such a key; the app connects anyway, and existing entities are
+added by right-clicking “Queues”/“Topics” or a topic → “Add existing …”. If the connection is saved,
+these entries are saved as well.
 
-## Connection Strings mit EntityPath
+## Connection strings with EntityPath
 
-Ist der Zugriff auf eine einzelne Queue oder ein Topic beschränkt, wird nur diese Entity angezeigt.
-Was funktioniert, hängt von den Rechten der SAS-Richtlinie ab:
+If access is limited to a single queue or topic, only this entity is shown. What works depends on the
+rights of the SAS policy:
 
-| Recht | Möglich |
+| Right | Possible |
 |---|---|
-| Send | Nachrichten senden |
-| Listen | Peek, Empfangen, Löschen, Purge, DLQ (bei Topics: für deren Subscriptions) |
-| Manage | zusätzlich Eigenschaften, Zähler, Regeln, Typ-Erkennung, Auflisten der Subscriptions |
+| Send | Send messages |
+| Listen | Peek, receive, delete, purge, DLQ (for topics: for their subscriptions) |
+| Manage | Additionally properties, counts, rules, type detection, listing subscriptions |
 
-Ohne Manage-Recht im Verbindungsdialog den **Entity-Typ** (Queue/Topic) wählen und bei Topics die
-**Subscriptions** angeben (oder später per Rechtsklick auf das Topic „Vorhandene Subscription manuell
-hinzufügen…“).
+Without the Manage right, select the **entity type** (queue/topic) in the connect dialog and, for topics,
+enter the **subscriptions** (or later right-click the topic → “Add existing subscription…”).
 
-Technischer Hintergrund: Der `ServiceBusAdministrationClient` akzeptiert keinen `EntityPath` und signiert
-Tokens immer für den Namespace. Für Entity-Verbindungen erzeugt `EntitySasCredential` deshalb SAS-Tokens
-für `https://<namespace>/<entity>`.
+Technical background: the `ServiceBusAdministrationClient` does not accept an `EntityPath` and always signs
+tokens for the namespace. For entity connections, `EntitySasCredential` therefore creates SAS tokens for
+`https://<namespace>/<entity>`.
 
-## Bekannte Einschränkungen
+## Known limitations
 
-- Aktive Nachrichten session-basierter Queues/Subscriptions können noch nicht gelesen werden
-  (die DLQ funktioniert, Senden mit Session ID ebenfalls).
-- Gezieltes Löschen/Resubmit sperrt Nachrichten kurzzeitig im Peek-Lock-Modus; der Delivery Count
-  übersprungener Nachrichten steigt dabei. Es werden maximal 10.000 Nachrichten durchsucht.
-- Keine Entra-ID-Anmeldung, keine Event Hubs, Relays oder Notification Hubs.
+- Active messages of session-enabled queues/subscriptions cannot be read yet
+  (the DLQ works, as does sending with a session ID).
+- Deleting/resubmitting specific messages briefly locks messages in peek-lock mode; the delivery count of
+  skipped messages increases. At most 10,000 messages are scanned.
+- No Entra ID sign-in, no Event Hubs, Relays or Notification Hubs.
 
-## App-Icon
+## App icon
 
-Die PNGs unter `src/main/resources/com/github/hirtenfelder/jsbe/icons/` werden von `tools/IconGenerator.java`
-(Java2D, ohne Abhängigkeiten) erzeugt:
+The PNGs under `src/main/resources/com/github/hirtenfelder/jsbe/icons/` are generated by
+`tools/IconGenerator.java` (Java2D, no dependencies):
 
 ```bash
 java tools/IconGenerator.java src/main/resources/com/github/hirtenfelder/jsbe/icons
 ```
 
-## Struktur
+## Structure
 
-| Paket | Inhalt |
+| Package | Contents |
 |---|---|
-| `com.github.hirtenfelder.jsbe.model` | Datenklassen (EntityRef, MessageInfo, SendRequest, ConnectionInfo …) |
-| `com.github.hirtenfelder.jsbe.service` | `ServiceBusService` – kapselt das Azure SDK (blockierend) |
-| `com.github.hirtenfelder.jsbe.ui` | Hauptfenster, Detailansichten, Nachrichten-Browser |
-| `com.github.hirtenfelder.jsbe.ui.dialogs` | Eingabedialoge |
-| `com.github.hirtenfelder.jsbe.util` | Formatierung, Dauer-/Property-Parser, JSON-Formatierer |
+| `com.github.hirtenfelder.jsbe.model` | Data classes (EntityRef, MessageInfo, SendRequest, ConnectionInfo …) |
+| `com.github.hirtenfelder.jsbe.service` | `ServiceBusService` – wraps the Azure SDK (blocking) |
+| `com.github.hirtenfelder.jsbe.ui` | Main window, detail views, message browser |
+| `com.github.hirtenfelder.jsbe.ui.dialogs` | Input dialogs |
+| `com.github.hirtenfelder.jsbe.util` | Formatting, duration/property parsers, JSON formatter |

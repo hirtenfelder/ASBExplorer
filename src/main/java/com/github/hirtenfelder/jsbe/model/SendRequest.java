@@ -27,7 +27,7 @@ public record SendRequest(
     public SendRequest {
         applicationProperties = applicationProperties == null ? Map.of() : Map.copyOf(applicationProperties);
         if (count < 1) {
-            throw new IllegalArgumentException("Anzahl muss mindestens 1 sein");
+            throw new IllegalArgumentException("Count must be at least 1");
         }
     }
 }

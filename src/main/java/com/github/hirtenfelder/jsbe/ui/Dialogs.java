@@ -30,7 +30,7 @@ public final class Dialogs {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.initOwner(owner);
         AppIcons.apply(alert);
-        alert.setTitle("Fehler");
+        alert.setTitle("Error");
         alert.setHeaderText(title);
         String message = root.getMessage() == null ? root.getClass().getSimpleName() : root.getMessage();
         alert.setContentText(abbreviate(message, 1200));
@@ -55,7 +55,7 @@ public final class Dialogs {
         Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
         alert.initOwner(owner);
         AppIcons.apply(alert);
-        alert.setTitle("Fehler");
+        alert.setTitle("Error");
         alert.setHeaderText(title);
         alert.showAndWait();
     }
@@ -74,7 +74,7 @@ public final class Dialogs {
         Alert alert = new Alert(Alert.AlertType.NONE, null, ButtonType.OK);
         alert.initOwner(owner);
         AppIcons.apply(alert);
-        alert.setTitle("Über " + App.TITLE);
+        alert.setTitle("About " + App.TITLE);
         alert.setHeaderText(null);
 
         ImageView icon = new ImageView(AppIcons.images().stream()
@@ -88,10 +88,10 @@ public final class Dialogs {
         Label title = new Label(App.TITLE);
         title.getStyleClass().add("title");
         String version = App.class.getPackage().getImplementationVersion();
-        Label versionLabel = new Label(version == null ? "Entwicklungsversion" : "Version " + version);
+        Label versionLabel = new Label(version == null ? "Development version" : "Version " + version);
         versionLabel.getStyleClass().add("subtitle");
-        Label description = new Label("Explorer für Azure Service Bus: Queues, Topics und Subscriptions "
-                + "verwalten, Nachrichten senden, ansehen und Dead-Letter-Nachrichten bearbeiten.");
+        Label description = new Label("Explorer for Azure Service Bus: manage queues, topics and subscriptions, "
+                + "send and inspect messages and handle dead-lettered messages.");
         description.setWrapText(true);
         Label components = new Label("Java " + Runtime.version().feature()
                 + " · JavaFX " + System.getProperty("javafx.version", "?")
@@ -110,7 +110,7 @@ public final class Dialogs {
     /** Bestätigungsdialog. Liefert {@code true}, wenn der Benutzer bestätigt. */
     public static boolean confirm(Window owner, String title, String message, String okLabel) {
         ButtonType ok = new ButtonType(okLabel, ButtonBar.ButtonData.OK_DONE);
-        ButtonType cancel = new ButtonType("Abbrechen", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType cancel = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, message, ok, cancel);
         alert.initOwner(owner);
         AppIcons.apply(alert);

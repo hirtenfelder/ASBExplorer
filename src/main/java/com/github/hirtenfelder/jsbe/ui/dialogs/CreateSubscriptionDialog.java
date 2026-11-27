@@ -30,17 +30,17 @@ public final class CreateSubscriptionDialog extends FormDialog<CreateSubscriptio
     private final TextField sqlFilter;
 
     public CreateSubscriptionDialog(Window owner, String topic) {
-        super(owner, "Neue Subscription", "Neue Subscription für Topic '" + topic + "' anlegen", "Anlegen");
+        super(owner, "New subscription", "Create a new subscription for topic '" + topic + "'", "Create");
         this.topic = topic;
-        name = addText("Name:", "", "z.B. billing");
-        sqlFilter = addText("SQL-Filter:", "", "leer = alle Nachrichten (1=1), z.B. sys.Label = 'invoice'");
+        name = addText("Name:", "", "e.g. billing");
+        sqlFilter = addText("SQL filter:", "", "empty = all messages (1=1), e.g. sys.Label = 'invoice'");
         lockDuration = addText("Lock Duration:", "00:01:00", "hh:mm:ss");
         maxDelivery = addSpinner("Max Delivery Count:", 1, 2000, 10);
-        defaultTtl = addText("Default Message TTL:", "", "leer = Standard");
-        autoDelete = addText("Auto Delete On Idle:", "", "leer = nie");
-        session = addCheck("Sessions erforderlich", false);
-        deadLetterOnExpiration = addCheck("Dead Lettering bei Ablauf", false);
-        deadLetterOnFilterError = addCheck("Dead Lettering bei Filterfehlern", true);
+        defaultTtl = addText("Default Message TTL:", "", "empty = default");
+        autoDelete = addText("Auto Delete On Idle:", "", "empty = never");
+        session = addCheck("Requires session", false);
+        deadLetterOnExpiration = addCheck("Dead lettering on expiration", false);
+        deadLetterOnFilterError = addCheck("Dead lettering on filter errors", true);
         batched = addCheck("Batched Operations", true);
         forwardTo = addText("Forward To:", "", "optional");
         forwardDlqTo = addText("Forward Dead-Lettered To:", "", "optional");

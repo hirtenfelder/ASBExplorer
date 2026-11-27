@@ -30,13 +30,13 @@ public final class RulesView extends BorderPane {
         table.getColumns().add(column("Filter", 420, RuleInfo::filter));
         table.getColumns().add(column("Action", 260, RuleInfo::action));
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        table.setPlaceholder(new Label("Keine Regeln – die Subscription erhält keine Nachrichten"));
+        table.setPlaceholder(new Label("No rules – the subscription receives no messages"));
 
-        Button refresh = new Button("Aktualisieren");
+        Button refresh = new Button("Refresh");
         refresh.setOnAction(e -> load());
-        Button add = new Button("Regel hinzufügen…");
+        Button add = new Button("Add rule…");
         add.setOnAction(e -> add());
-        Button delete = new Button("Regel löschen…");
+        Button delete = new Button("Delete rule…");
         delete.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
         delete.setOnAction(e -> delete());
         setTop(new ToolBar(refresh, add, delete));
@@ -51,20 +51,20 @@ public final class RulesView extends BorderPane {
     }
 
     public void load() {
-        host.runner().runQuietly("Regeln laden für " + ref, () -> host.service().listRules(ref.topic(), ref.name()),
+        host.runner().runQuietly("Loading rules of " + ref, () -> host.service().listRules(ref.topic(), ref.name()),
                 (List<RuleInfo> rules) -> {
-                    table.setPlaceholder(new Label("Keine Regeln – die Subscription erhält keine Nachrichten"));
+                    table.setPlaceholder(new Label("No rules – the subscription receives no messages"));
                     table.setItems(FXCollections.observableArrayList(rules));
                 },
                 t -> {
                     table.getItems().clear();
-                    table.setPlaceholder(new Label("Regeln nicht verfügbar: " + TaskRunner.describeFailure(t)));
+                    table.setPlaceholder(new Label("Rules unavailable: " + TaskRunner.describeFailure(t)));
                 });
     }
 
     private void add() {
         new AddRuleDialog(host.window(), ref.path()).showAndWait().ifPresent(r ->
-                host.runner().run("Regel anlegen " + r.name(),
+                host.runner().run("Creating rule " + r.name(),
                         () -> {
                             host.service().createSqlRule(ref.topic(), ref.name(), r.name(), r.sqlFilter(), r.sqlAction());
                             return null;
@@ -74,11 +74,11 @@ public final class RulesView extends BorderPane {
 
     private void delete() {
         RuleInfo rule = table.getSelectionModel().getSelectedItem();
-        if (rule == null || !Dialogs.confirm(host.window(), "Regel löschen",
-                "Regel '" + rule.name() + "' von " + ref + " löschen?", "Löschen")) {
+        if (rule == null || !Dialogs.confirm(host.window(), "Delete rule",
+                "Delete rule '" + rule.name() + "' of " + ref + "?", "Delete")) {
             return;
         }
-        host.runner().run("Regel löschen " + rule.name(),
+        host.runner().run("Deleting rule " + rule.name(),
                 () -> {
                     host.service().deleteRule(ref.topic(), ref.name(), rule.name());
                     return null;

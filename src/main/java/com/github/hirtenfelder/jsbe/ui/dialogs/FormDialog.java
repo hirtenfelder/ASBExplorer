@@ -47,13 +47,13 @@ public abstract class FormDialog<R> extends Dialog<R> {
         getDialogPane().setContent(grid);
 
         ButtonType ok = new ButtonType(okLabel, ButtonBar.ButtonData.OK_DONE);
-        getDialogPane().getButtonTypes().setAll(ok, new ButtonType("Abbrechen", ButtonBar.ButtonData.CANCEL_CLOSE));
+        getDialogPane().getButtonTypes().setAll(ok, new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE));
         Button okButton = (Button) getDialogPane().lookupButton(ok);
         okButton.addEventFilter(ActionEvent.ACTION, e -> {
             try {
                 result = buildResult();
             } catch (IllegalArgumentException ex) {
-                Dialogs.error(getDialogPane().getScene().getWindow(), "Ungültige Eingabe", ex.getMessage());
+                Dialogs.error(getDialogPane().getScene().getWindow(), "Invalid input", ex.getMessage());
                 e.consume();
             }
         });
@@ -100,7 +100,7 @@ public abstract class FormDialog<R> extends Dialog<R> {
     protected static String requireText(TextField field, String what) {
         String s = field.getText() == null ? "" : field.getText().strip();
         if (s.isEmpty()) {
-            throw new IllegalArgumentException(what + " darf nicht leer sein.");
+            throw new IllegalArgumentException(what + " must not be empty.");
         }
         return s;
     }
@@ -112,13 +112,13 @@ public abstract class FormDialog<R> extends Dialog<R> {
             int value = Integer.parseInt(text.strip());
             var factory = (javafx.scene.control.SpinnerValueFactory.IntegerSpinnerValueFactory) spinner.getValueFactory();
             if (value < factory.getMin() || value > factory.getMax()) {
-                throw new IllegalArgumentException(what + " muss zwischen " + factory.getMin() + " und "
-                        + factory.getMax() + " liegen.");
+                throw new IllegalArgumentException(what + " must be between " + factory.getMin() + " and "
+                        + factory.getMax() + ".");
             }
             factory.setValue(value);
             return value;
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(what + ": '" + text + "' ist keine Zahl.");
+            throw new IllegalArgumentException(what + ": '" + text + "' is not a number.");
         }
     }
 
@@ -129,7 +129,7 @@ public abstract class FormDialog<R> extends Dialog<R> {
         try {
             return Integer.parseInt(text.strip());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(what + ": '" + text + "' ist keine Zahl.");
+            throw new IllegalArgumentException(what + ": '" + text + "' is not a number.");
         }
     }
 

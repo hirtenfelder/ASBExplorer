@@ -75,7 +75,7 @@ final class EntitySasCredential implements TokenCredential {
                     + "&se=" + expiryEpochSeconds
                     + "&skn=" + URLEncoder.encode(keyName, StandardCharsets.UTF_8);
         } catch (GeneralSecurityException e) {
-            throw new IllegalStateException("SAS-Token konnte nicht erzeugt werden", e);
+            throw new IllegalStateException("Could not create SAS token", e);
         }
     }
 }

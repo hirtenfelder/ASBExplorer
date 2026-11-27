@@ -79,7 +79,7 @@ public final class MainWindow implements Host {
     private final TreeView<NodeData> tree = new TreeView<>();
     private final TextField filter = new TextField();
     private final StackPane detail = new StackPane();
-    private final Label statusLabel = new Label("Nicht verbunden");
+    private final Label statusLabel = new Label("Not connected");
     private final ProgressIndicator progress = new ProgressIndicator();
     private final TaskRunner runner;
     private final BooleanProperty connected = new SimpleBooleanProperty(false);
@@ -100,7 +100,7 @@ public final class MainWindow implements Host {
         this.runner = new TaskRunner(statusLabel, progress, stage);
         migrateLegacyPreferences();
         buildUi();
-        showPlaceholder("Nicht verbunden. Über „Verbinden…“ einen Connection String eingeben.");
+        showPlaceholder("Not connected. Use “Connect…” to enter a connection string.");
     }
 
     /** Frühere Package-Namen, deren Einstellungen beim ersten Start übernommen werden. */
@@ -138,45 +138,45 @@ public final class MainWindow implements Host {
     // ------------------------------------------------------------------ Aufbau
 
     private void buildUi() {
-        MenuItem connect = new MenuItem("Verbinden…");
+        MenuItem connect = new MenuItem("Connect…");
         connect.setAccelerator(new KeyCodeCombination(KeyCode.O, KeyCombination.SHORTCUT_DOWN));
         connect.setOnAction(e -> showConnectDialog());
-        MenuItem disconnect = new MenuItem("Trennen");
+        MenuItem disconnect = new MenuItem("Disconnect");
         disconnect.setOnAction(e -> disconnect());
-        MenuItem forget = new MenuItem("Gemerkten Connection String löschen");
+        MenuItem forget = new MenuItem("Forget saved connection");
         forget.setOnAction(e -> {
             forgetConnection();
-            statusLabel.setText("Gemerkter Connection String gelöscht");
+            statusLabel.setText("Saved connection removed");
         });
-        MenuItem exit = new MenuItem("Beenden");
+        MenuItem exit = new MenuItem("Quit");
         exit.setOnAction(e -> stage.close());
-        Menu file = new Menu("Datei", null, connect, disconnect, new SeparatorMenuItem(), forget,
+        Menu file = new Menu("File", null, connect, disconnect, new SeparatorMenuItem(), forget,
                 new SeparatorMenuItem(), exit);
 
-        MenuItem refresh = new MenuItem("Aktualisieren");
+        MenuItem refresh = new MenuItem("Refresh");
         refresh.setAccelerator(new KeyCodeCombination(KeyCode.F5));
         refresh.setOnAction(e -> refresh());
-        MenuItem newQueue = new MenuItem("Neue Queue…");
+        MenuItem newQueue = new MenuItem("New queue…");
         newQueue.setOnAction(e -> createQueue());
-        MenuItem newTopic = new MenuItem("Neues Topic…");
+        MenuItem newTopic = new MenuItem("New topic…");
         newTopic.setOnAction(e -> createTopic());
         newQueue.disableProperty().bind(namespaceAccess.not());
         newTopic.disableProperty().bind(namespaceAccess.not());
         Menu entities = new Menu("Entities", null, refresh, new SeparatorMenuItem(), newQueue, newTopic);
 
-        MenuItem about = new MenuItem("Über");
+        MenuItem about = new MenuItem("About");
         about.setOnAction(e -> Dialogs.about(stage));
-        Menu help = new Menu("Hilfe", null, about);
+        Menu help = new Menu("Help", null, about);
 
         MenuBar menuBar = new MenuBar(file, entities, help);
 
-        Button bConnect = new Button("Verbinden…");
+        Button bConnect = new Button("Connect…");
         bConnect.setOnAction(e -> showConnectDialog());
-        Button bRefresh = new Button("Aktualisieren");
+        Button bRefresh = new Button("Refresh");
         bRefresh.setOnAction(e -> refresh());
-        Button bQueue = new Button("Neue Queue…");
+        Button bQueue = new Button("New queue…");
         bQueue.setOnAction(e -> createQueue());
-        Button bTopic = new Button("Neues Topic…");
+        Button bTopic = new Button("New topic…");
         bTopic.setOnAction(e -> createTopic());
         ToolBar toolBar = new ToolBar(bConnect, bRefresh, bQueue, bTopic);
         bRefresh.disableProperty().bind(connected.not());
@@ -186,7 +186,7 @@ public final class MainWindow implements Host {
         root.setTop(new VBox(menuBar, toolBar));
 
         // Baum
-        filter.setPromptText("Filter (Name enthält …)");
+        filter.setPromptText("Filter (name contains …)");
         filter.textProperty().addListener((obs, o, n) -> rebuildTree());
         tree.setShowRoot(true);
         tree.setCellFactory(tv -> new EntityTreeCell());
@@ -244,43 +244,43 @@ public final class MainWindow implements Host {
         List<MenuItem> menu = new ArrayList<>();
         switch (node.kind()) {
             case NAMESPACE -> {
-                menu.add(item("Aktualisieren", this::refresh));
-                menu.add(item("Neue Queue…", this::createQueue));
-                menu.add(item("Neues Topic…", this::createTopic));
+                menu.add(item("Refresh", this::refresh));
+                menu.add(item("New queue…", this::createQueue));
+                menu.add(item("New topic…", this::createTopic));
             }
             case QUEUES -> {
-                menu.add(item("Vorhandene Queue hinzufügen…", () -> addManualEntity(EntityType.QUEUE, null)));
-                menu.add(item("Neue Queue…", this::createQueue));
-                menu.add(item("Aktualisieren", this::refresh));
+                menu.add(item("Add existing queue…", () -> addManualEntity(EntityType.QUEUE, null)));
+                menu.add(item("New queue…", this::createQueue));
+                menu.add(item("Refresh", this::refresh));
             }
             case TOPICS -> {
-                menu.add(item("Vorhandenes Topic hinzufügen…", () -> addManualEntity(EntityType.TOPIC, null)));
-                menu.add(item("Neues Topic…", this::createTopic));
-                menu.add(item("Aktualisieren", this::refresh));
+                menu.add(item("Add existing topic…", () -> addManualEntity(EntityType.TOPIC, null)));
+                menu.add(item("New topic…", this::createTopic));
+                menu.add(item("Refresh", this::refresh));
             }
             case QUEUE -> {
-                menu.add(item("Nachricht senden…", () -> openSendDialog(node.ref(), null)));
+                menu.add(item("Send message…", () -> openSendDialog(node.ref(), null)));
                 menu.add(new SeparatorMenuItem());
-                menu.add(item("Queue löschen…", () -> deleteEntity(node.ref())));
+                menu.add(item("Delete queue…", () -> deleteEntity(node.ref())));
             }
             case TOPIC -> {
-                menu.add(item("Nachricht senden…", () -> openSendDialog(node.ref(), null)));
-                menu.add(item("Neue Subscription…", () -> openCreateSubscriptionDialog(node.ref().name())));
-                menu.add(item("Vorhandene Subscription hinzufügen…",
+                menu.add(item("Send message…", () -> openSendDialog(node.ref(), null)));
+                menu.add(item("New subscription…", () -> openCreateSubscriptionDialog(node.ref().name())));
+                menu.add(item("Add existing subscription…",
                         () -> addManualEntity(EntityType.SUBSCRIPTION, node.ref().name())));
                 menu.add(new SeparatorMenuItem());
-                menu.add(item("Topic löschen…", () -> deleteEntity(node.ref())));
+                menu.add(item("Delete topic…", () -> deleteEntity(node.ref())));
             }
             case SUBSCRIPTION -> {
-                menu.add(item("Nachricht an Topic senden…",
+                menu.add(item("Send message to topic…",
                         () -> openSendDialog(EntityRef.topic(node.ref().topic()), null)));
                 menu.add(new SeparatorMenuItem());
-                menu.add(item("Subscription löschen…", () -> deleteEntity(node.ref())));
+                menu.add(item("Delete subscription…", () -> deleteEntity(node.ref())));
             }
         }
         if (node.ref() != null && manualEntities.contains(node.ref())) {
             menu.add(new SeparatorMenuItem());
-            menu.add(item("Aus Ansicht entfernen", () -> removeManualEntity(node.ref())));
+            menu.add(item("Remove from view", () -> removeManualEntity(node.ref())));
         }
         return new ContextMenu(menu.toArray(MenuItem[]::new));
     }
@@ -365,7 +365,7 @@ public final class MainWindow implements Host {
 
     private void connect(ConnectionOptions options) {
         int generation = ++connectionGeneration;
-        runner.run("Verbinden", () -> {
+        runner.run("Connecting", () -> {
             ServiceBusService svc = new ServiceBusService(options);
             return new Object[]{svc, svc.loadSnapshot()};
         }, result -> {
@@ -391,13 +391,13 @@ public final class MainWindow implements Host {
             } else {
                 tree.getSelectionModel().select(tree.getRoot());
             }
-            statusLabel.setText("Verbunden mit " + where + (loaded.listingDenied() ? " (ohne Manage-Recht)" : ""));
+            statusLabel.setText("Connected to " + where + (loaded.listingDenied() ? " (without Manage right)" : ""));
             if (loaded.listingDenied() && manualEntities.isEmpty()) {
-                Dialogs.info(stage, "Eingeschränkter Zugriff", "Der Schlüssel hat kein Recht 'Manage'. Queues und "
-                        + "Topics können daher nicht aufgelistet werden.\n\n"
-                        + "Vorhandene Entities per Rechtsklick auf „Queues“ bzw. „Topics“ → „Vorhandene … hinzufügen…“ "
-                        + "eintragen. Senden (Recht 'Send') und Empfangen (Recht 'Listen') funktionieren dann wie gewohnt."
-                        + "\n\nBei gemerkter Verbindung werden die Einträge mitgespeichert.");
+                Dialogs.info(stage, "Limited access", "The key does not have the 'Manage' right, so queues and "
+                        + "topics cannot be listed.\n\n"
+                        + "Add existing entities by right-clicking “Queues” or “Topics” → “Add existing …”. "
+                        + "Sending ('Send' right) and receiving ('Listen' right) then work as usual."
+                        + "\n\nIf the connection is saved, these entries are saved as well.");
             }
         });
     }
@@ -413,13 +413,13 @@ public final class MainWindow implements Host {
         counts.clear();
         tree.setRoot(null);
         stage.setTitle(App.TITLE);
-        statusLabel.setText("Nicht verbunden");
-        showPlaceholder("Nicht verbunden.");
+        statusLabel.setText("Not connected");
+        showPlaceholder("Not connected.");
     }
 
     private boolean requireConnection() {
         if (service == null) {
-            Dialogs.error(stage, "Nicht verbunden", "Bitte zuerst mit einem Namespace verbinden.");
+            Dialogs.error(stage, "Not connected", "Please connect to a namespace first.");
             return false;
         }
         return true;
@@ -427,13 +427,13 @@ public final class MainWindow implements Host {
 
     private boolean requireNamespaceAccess() {
         if (snapshot != null && snapshot.listingDenied()) {
-            Dialogs.error(stage, "Nicht möglich", "Der Schlüssel der aktuellen Verbindung hat kein Recht 'Manage'. "
-                    + "Zum Anlegen wird ein Schlüssel mit Manage-Recht benötigt.");
+            Dialogs.error(stage, "Not possible", "The key of the current connection does not have the 'Manage' right. "
+                    + "Creating entities requires a key with the Manage right.");
             return false;
         }
         if (service.isEntityScoped()) {
-            Dialogs.error(stage, "Nicht möglich", "Die aktuelle Verbindung ist auf "
-                    + service.scopedEntity() + " beschränkt. Zum Anlegen wird ein Namespace-Connection-String benötigt.");
+            Dialogs.error(stage, "Not possible", "The current connection is limited to "
+                    + service.scopedEntity() + ". Creating entities requires a namespace connection string.");
             return false;
         }
         return true;
@@ -447,7 +447,7 @@ public final class MainWindow implements Host {
         }
         int generation = connectionGeneration;
         ServiceBusService svc = service;
-        runner.run("Entities laden", svc::loadSnapshot, s -> {
+        runner.run("Loading entities", svc::loadSnapshot, s -> {
             if (generation == connectionGeneration) {
                 applySnapshot(s);
                 if (detail.getChildren().size() == 1 && detail.getChildren().getFirst() instanceof EntityView ev) {
@@ -512,16 +512,16 @@ public final class MainWindow implements Host {
             return;
         }
         String what = switch (type) {
-            case QUEUE -> "einer vorhandenen Queue";
-            case TOPIC -> "eines vorhandenen Topics";
-            case SUBSCRIPTION -> "einer vorhandenen Subscription von Topic '" + topic + "'";
+            case QUEUE -> "an existing queue";
+            case TOPIC -> "an existing topic";
+            case SUBSCRIPTION -> "an existing subscription of topic '" + topic + "'";
         };
         TextInputDialog dialog = new TextInputDialog();
         dialog.initOwner(stage);
         AppIcons.apply(dialog);
-        dialog.setTitle(type.displayName() + " hinzufügen");
-        dialog.setHeaderText("Name " + what + ".\n"
-                + "Nützlich, wenn Entities mangels Manage-Recht nicht aufgelistet werden können.");
+        dialog.setTitle("Add " + type.displayName().toLowerCase(Locale.ROOT));
+        dialog.setHeaderText("Name of " + what + ".\n"
+                + "Useful when entities cannot be listed because the Manage right is missing.");
         dialog.setContentText("Name:");
         dialog.showAndWait().map(String::strip).filter(n -> !n.isEmpty()).ifPresent(name -> {
             EntityRef ref = type == EntityType.SUBSCRIPTION
@@ -661,11 +661,11 @@ public final class MainWindow implements Host {
         switch (node.kind()) {
             case NAMESPACE -> showNamespace();
             case QUEUES -> showFolder("Queues", snapshot == null ? 0 : snapshot.queues().size(),
-                    "Neue Queue…", this::createQueue,
-                    "Vorhandene Queue hinzufügen…", () -> addManualEntity(EntityType.QUEUE, null));
+                    "New queue…", this::createQueue,
+                    "Add existing queue…", () -> addManualEntity(EntityType.QUEUE, null));
             case TOPICS -> showFolder("Topics", snapshot == null ? 0 : snapshot.topics().size(),
-                    "Neues Topic…", this::createTopic,
-                    "Vorhandenes Topic hinzufügen…", () -> addManualEntity(EntityType.TOPIC, null));
+                    "New topic…", this::createTopic,
+                    "Add existing topic…", () -> addManualEntity(EntityType.TOPIC, null));
             default -> setDetail(new EntityView(this, node.ref()));
         }
     }
@@ -683,13 +683,13 @@ public final class MainWindow implements Host {
         List<Prop> base = new ArrayList<>(List.of(
                 Prop.of("Endpoint", info.endpoint()),
                 Prop.of("Namespace", info.namespace()),
-                Prop.of("SAS-Schlüssel", info.keyName()),
+                Prop.of("SAS key", info.keyName()),
                 Prop.of("Emulator", info.emulator()),
                 Prop.of("Queues", snapshot == null ? "" : snapshot.queues().size()),
                 Prop.of("Topics", snapshot == null ? "" : snapshot.topics().size())));
         if (service.isEntityScoped()) {
-            base.add(Prop.of("Zugriff", "Nur " + (service.scopedEntity() == null ? info.entityPath()
-                    : service.scopedEntity()) + " (Connection String mit EntityPath)"));
+            base.add(Prop.of("Access", "Only " + (service.scopedEntity() == null ? info.entityPath()
+                    : service.scopedEntity()) + " (connection string with EntityPath)"));
         }
         table.setProps(base);
         BorderPane pane = new BorderPane(table);
@@ -700,14 +700,14 @@ public final class MainWindow implements Host {
         }
 
         ServiceBusService svc = service;
-        runner.run("Namespace-Eigenschaften laden", svc::namespaceProperties, (NamespaceProperties np) -> {
+        runner.run("Loading namespace properties", svc::namespaceProperties, (NamespaceProperties np) -> {
             List<Prop> all = new ArrayList<>(base);
             all.add(Prop.of("Name", np.getName()));
             all.add(Prop.of("SKU", np.getMessagingSku()));
             all.add(Prop.of("Messaging Units", np.getMessagingUnits()));
-            all.add(Prop.of("Typ", np.getNamespaceType()));
-            all.add(Prop.of("Erstellt", Formats.dateTime(np.getCreatedTime())));
-            all.add(Prop.of("Geändert", Formats.dateTime(np.getModifiedTime())));
+            all.add(Prop.of("Type", np.getNamespaceType()));
+            all.add(Prop.of("Created", Formats.dateTime(np.getCreatedTime())));
+            all.add(Prop.of("Updated", Formats.dateTime(np.getModifiedTime())));
             table.setProps(all);
         });
     }
@@ -725,8 +725,8 @@ public final class MainWindow implements Host {
         ((HBox) box.getChildren().get(1)).setAlignment(Pos.CENTER);
         box.setAlignment(Pos.CENTER);
         if (snapshot != null && snapshot.listingDenied()) {
-            Label hint = new Label("Ohne Manage-Recht können Entities nicht aufgelistet werden – "
-                    + "vorhandene bitte per Name hinzufügen.");
+            Label hint = new Label("Without the Manage right entities cannot be listed – "
+                    + "please add existing ones by name.");
             hint.getStyleClass().add("hint");
             box.getChildren().add(hint);
         }
@@ -750,7 +750,7 @@ public final class MainWindow implements Host {
             return;
         }
         ServiceBusService svc = service;
-        new CreateQueueDialog(stage).showAndWait().ifPresent(r -> runner.run("Queue anlegen " + r.name(), () -> {
+        new CreateQueueDialog(stage).showAndWait().ifPresent(r -> runner.run("Creating queue " + r.name(), () -> {
             svc.createQueue(r.name(), r.options());
             return svc.loadSnapshot();
         }, s -> {
@@ -764,7 +764,7 @@ public final class MainWindow implements Host {
             return;
         }
         ServiceBusService svc = service;
-        new CreateTopicDialog(stage).showAndWait().ifPresent(r -> runner.run("Topic anlegen " + r.name(), () -> {
+        new CreateTopicDialog(stage).showAndWait().ifPresent(r -> runner.run("Creating topic " + r.name(), () -> {
             svc.createTopic(r.name(), r.options());
             return svc.loadSnapshot();
         }, s -> {
@@ -780,7 +780,7 @@ public final class MainWindow implements Host {
         }
         ServiceBusService svc = service;
         new CreateSubscriptionDialog(stage, topic).showAndWait().ifPresent(r ->
-                runner.run("Subscription anlegen " + r.name(), () -> {
+                runner.run("Creating subscription " + r.name(), () -> {
                     svc.createSubscription(r.topic(), r.name(), r.options(), r.sqlFilter());
                     return svc.loadSnapshot();
                 }, s -> {
@@ -794,12 +794,12 @@ public final class MainWindow implements Host {
         if (!requireConnection()) {
             return;
         }
-        String extra = ref.type() == EntityType.TOPIC ? "\n\nAlle Subscriptions des Topics werden ebenfalls gelöscht." : "";
-        if (!Dialogs.confirm(stage, "Löschen", ref + " mit allen Nachrichten endgültig löschen?" + extra, "Löschen")) {
+        String extra = ref.type() == EntityType.TOPIC ? "\n\nAll subscriptions of the topic will be deleted as well." : "";
+        if (!Dialogs.confirm(stage, "Delete", "Permanently delete " + ref + " including all messages?" + extra, "Delete")) {
             return;
         }
         ServiceBusService svc = service;
-        runner.run("Löschen " + ref, () -> {
+        runner.run("Deleting " + ref, () -> {
             svc.delete(ref);
             return null;
         }, ignored -> entityDeleted(ref));
@@ -822,8 +822,8 @@ public final class MainWindow implements Host {
         }
         ServiceBusService svc = service;
         new SendMessageDialog(stage, target, template).showAndWait().ifPresent(req ->
-                runner.run("Senden an " + target, () -> svc.send(target, req), n -> {
-                    statusLabel.setText(n + " Nachricht(en) an " + target + " gesendet");
+                runner.run("Sending to " + target, () -> svc.send(target, req), n -> {
+                    statusLabel.setText(n + " message(s) sent to " + target);
                     entityChanged(target);
                     if (target.type() == EntityType.TOPIC) {
                         counts.keySet().stream()

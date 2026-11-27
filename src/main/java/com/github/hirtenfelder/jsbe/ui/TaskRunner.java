@@ -56,14 +56,14 @@ public final class TaskRunner {
             try {
                 T result = work.call();
                 Platform.runLater(() -> {
-                    end(description + " – fertig");
+                    end(description + " – done");
                     if (onSuccess != null) {
                         onSuccess.accept(result);
                     }
                 });
             } catch (Throwable t) {
                 Platform.runLater(() -> {
-                    end(description + " – Fehler");
+                    end(description + " – failed");
                     if (showErrorDialog) {
                         Dialogs.error(owner, description, t);
                     }
@@ -93,7 +93,7 @@ public final class TaskRunner {
         String text = (String.valueOf(t.getMessage()) + " " + root.getMessage()).toLowerCase(java.util.Locale.ROOT);
         if (text.contains("401") || text.contains("unauthorized") || text.contains("manage")
                 || text.contains("claim")) {
-            return "Keine Berechtigung – für Verwaltungsdaten ist das Recht 'Manage' erforderlich.";
+            return "Not authorized – the 'Manage' right is required for management data.";
         }
         String message = root.getMessage() != null ? root.getMessage() : t.getMessage();
         return message == null ? root.getClass().getSimpleName() : message;

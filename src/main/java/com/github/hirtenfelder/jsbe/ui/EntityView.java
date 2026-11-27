@@ -29,7 +29,7 @@ public final class EntityView extends BorderPane {
         Label title = new Label(ref.name());
         title.getStyleClass().add("title");
         Label subtitle = new Label(ref.type() == EntityType.SUBSCRIPTION
-                ? "Subscription von Topic " + ref.topic() : ref.type().displayName());
+                ? "Subscription of topic " + ref.topic() : ref.type().displayName());
         subtitle.getStyleClass().add("subtitle");
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -37,34 +37,34 @@ public final class EntityView extends BorderPane {
         HBox header = new HBox(title, subtitle, spacer);
         header.getStyleClass().add("entity-header");
 
-        Button refresh = new Button("Aktualisieren");
+        Button refresh = new Button("Refresh");
         refresh.setOnAction(e -> reload());
         header.getChildren().add(refresh);
         if (ref.isSendable()) {
-            Button send = new Button("Nachricht senden…");
+            Button send = new Button("Send message…");
             send.setOnAction(e -> host.openSendDialog(ref, null));
             header.getChildren().add(send);
         }
         if (ref.type() == EntityType.TOPIC) {
-            Button newSub = new Button("Neue Subscription…");
+            Button newSub = new Button("New subscription…");
             newSub.setOnAction(e -> host.openCreateSubscriptionDialog(ref.name()));
             header.getChildren().add(newSub);
         }
-        Button delete = new Button("Löschen…");
+        Button delete = new Button("Delete…");
         delete.setOnAction(e -> host.deleteEntity(ref));
         header.getChildren().add(delete);
         setTop(header);
 
         TabPane tabs = new TabPane();
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
-        tabs.getTabs().add(new Tab("Eigenschaften", properties));
+        tabs.getTabs().add(new Tab("Properties", properties));
         if (ref.type() == EntityType.SUBSCRIPTION) {
             rules = new RulesView(host, ref);
-            tabs.getTabs().add(new Tab("Regeln", rules));
+            tabs.getTabs().add(new Tab("Rules", rules));
         }
         if (ref.isReceivable()) {
-            tabs.getTabs().add(new Tab("Nachrichten", new MessageBrowser(host, ref, false)));
-            tabs.getTabs().add(new Tab("Dead-Letter", new MessageBrowser(host, ref, true)));
+            tabs.getTabs().add(new Tab("Messages", new MessageBrowser(host, ref, false)));
+            tabs.getTabs().add(new Tab("Dead-letter", new MessageBrowser(host, ref, true)));
         }
         setCenter(tabs);
         reload();
@@ -75,12 +75,12 @@ public final class EntityView extends BorderPane {
     }
 
     public void reload() {
-        host.runner().runQuietly("Eigenschaften laden für " + ref, () -> host.service().describe(ref), properties::setProps,
+        host.runner().runQuietly("Loading properties of " + ref, () -> host.service().describe(ref), properties::setProps,
                 t -> properties.setProps(List.of(
                         Prop.of("Name", ref.path()),
-                        Prop.of("Eigenschaften nicht verfügbar", TaskRunner.describeFailure(t)),
-                        Prop.of("Hinweis", "Nachrichten senden/empfangen funktioniert mit den Rechten 'Send' "
-                                + "bzw. 'Listen' trotzdem."))));
+                        Prop.of("Properties unavailable", TaskRunner.describeFailure(t)),
+                        Prop.of("Note", "Sending/receiving messages still works with the 'Send' "
+                                + "or 'Listen' right."))));
         if (rules != null) {
             rules.load();
         }

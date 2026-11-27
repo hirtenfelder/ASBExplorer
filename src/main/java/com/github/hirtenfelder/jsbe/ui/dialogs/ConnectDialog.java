@@ -21,7 +21,7 @@ public final class ConnectDialog extends FormDialog<ConnectDialog.Result> {
     public record Result(ConnectionOptions options, boolean remember) {
     }
 
-    private static final String TYPE_AUTO = "Automatisch erkennen (benötigt Manage-Recht)";
+    private static final String TYPE_AUTO = "Detect automatically (requires Manage right)";
     private static final String TYPE_QUEUE = "Queue";
     private static final String TYPE_TOPIC = "Topic";
 
@@ -32,8 +32,8 @@ public final class ConnectDialog extends FormDialog<ConnectDialog.Result> {
     private final CheckBox remember;
 
     public ConnectDialog(Window owner, ConnectionOptions initial, boolean rememberInitial) {
-        super(owner, "Verbinden", "Mit einem Azure-Service-Bus-Namespace oder einer einzelnen Queue/einem Topic verbinden",
-                "Verbinden");
+        super(owner, "Connect", "Connect to an Azure Service Bus namespace or a single queue/topic",
+                "Connect");
 
         visible.textProperty().bindBidirectional(hidden.textProperty());
         hidden.setText(initial == null ? "" : initial.connectionString());
@@ -42,15 +42,15 @@ public final class ConnectDialog extends FormDialog<ConnectDialog.Result> {
         visible.setPromptText(prompt);
         visible.setVisible(false);
         hidden.setPrefColumnCount(60);
-        addRow("Connection String:", new StackPane(hidden, visible));
+        addRow("Connection string:", new StackPane(hidden, visible));
 
-        CheckBox show = addCheck("Connection String anzeigen", false);
+        CheckBox show = addCheck("Show connection string", false);
         show.selectedProperty().addListener((obs, o, n) -> {
             visible.setVisible(n);
             hidden.setVisible(!n);
         });
 
-        Label scopedHint = new Label("Nur für Connection Strings mit EntityPath (Zugriff auf eine einzelne Queue/ein Topic):");
+        Label scopedHint = new Label("Only for connection strings with EntityPath (access to a single queue/topic):");
         scopedHint.getStyleClass().add("hint");
         addFullRow(scopedHint);
 
@@ -58,11 +58,11 @@ public final class ConnectDialog extends FormDialog<ConnectDialog.Result> {
         entityType.setMaxWidth(Double.MAX_VALUE);
         entityType.setValue(initial == null || initial.entityType() == null ? TYPE_AUTO
                 : initial.entityType() == EntityType.QUEUE ? TYPE_QUEUE : TYPE_TOPIC);
-        addRow("Entity-Typ:", entityType);
+        addRow("Entity type:", entityType);
 
         subscriptions = addText("Subscriptions:",
                 initial == null ? "" : String.join(", ", initial.subscriptions()),
-                "nur bei Topics ohne Manage-Recht: Namen kommagetrennt, z.B. billing, audit");
+                "only for topics without Manage right: comma-separated names, e.g. billing, audit");
 
         // Felder nur aktiv, wenn der Connection String einen EntityPath enthält
         Runnable updateEnabled = () -> {
@@ -74,10 +74,9 @@ public final class ConnectDialog extends FormDialog<ConnectDialog.Result> {
         entityType.valueProperty().addListener((obs, o, n) -> updateEnabled.run());
         updateEnabled.run();
 
-        remember = addCheck("Verbindung merken", rememberInitial);
+        remember = addCheck("Remember connection", rememberInitial);
 
-        Label hint = new Label("Hinweis: Gemerkte Connection Strings werden unverschlüsselt in den Java Preferences "
-                + "des Benutzers gespeichert.");
+        Label hint = new Label("Note: Saved connection strings are stored unencrypted in the user's Java preferences.");
         hint.getStyleClass().add("hint");
         hint.setWrapText(true);
         addFullRow(hint);

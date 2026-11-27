@@ -17,17 +17,17 @@ import java.util.List;
 public final class PropertyTable extends TableView<Prop> {
 
     public PropertyTable() {
-        TableColumn<Prop, String> name = new TableColumn<>("Eigenschaft");
+        TableColumn<Prop, String> name = new TableColumn<>("Property");
         name.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().name()));
         name.setPrefWidth(240);
-        TableColumn<Prop, String> value = new TableColumn<>("Wert");
+        TableColumn<Prop, String> value = new TableColumn<>("Value");
         value.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().value()));
         value.setPrefWidth(420);
         getColumns().setAll(List.of(name, value));
         setColumnResizePolicy(CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        setPlaceholder(new Label("Keine Daten"));
+        setPlaceholder(new Label("No data"));
 
-        MenuItem copy = new MenuItem("Wert kopieren");
+        MenuItem copy = new MenuItem("Copy value");
         copy.setOnAction(e -> {
             Prop selected = getSelectionModel().getSelectedItem();
             if (selected != null) {

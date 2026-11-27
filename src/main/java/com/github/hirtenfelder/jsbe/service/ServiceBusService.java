@@ -235,10 +235,10 @@ public final class ServiceBusService {
                 return EntityType.TOPIC;
             }
         } catch (RuntimeException e) {
-            throw new IllegalStateException("Der Typ von '" + name + "' (Queue oder Topic) konnte nicht ermittelt "
-                    + "werden, vermutlich fehlt das Recht 'Manage'. Bitte den Typ im Verbindungsdialog angeben.", e);
+            throw new IllegalStateException("Could not determine whether '" + name + "' is a queue or a topic, "
+                    + "probably because the 'Manage' right is missing. Please select the type in the connect dialog.", e);
         }
-        throw new IllegalStateException("Es gibt weder eine Queue noch ein Topic namens '" + name + "'.");
+        throw new IllegalStateException("There is neither a queue nor a topic named '" + name + "'.");
     }
 
     private static <T> T await(CompletableFuture<T> future) {
@@ -308,31 +308,31 @@ public final class ServiceBusService {
                 QueueRuntimeProperties r = admin.getQueueRuntimeProperties(ref.name());
                 p.add(Prop.of("Name", q.getName()));
                 p.add(Prop.of("Status", q.getStatus()));
-                p.add(Prop.of("Aktive Nachrichten", r.getActiveMessageCount()));
-                p.add(Prop.of("Dead-Letter-Nachrichten", r.getDeadLetterMessageCount()));
-                p.add(Prop.of("Geplante Nachrichten", r.getScheduledMessageCount()));
-                p.add(Prop.of("Transfer-Nachrichten", r.getTransferMessageCount()));
-                p.add(Prop.of("Transfer-Dead-Letter-Nachrichten", r.getTransferDeadLetterMessageCount()));
-                p.add(Prop.of("Nachrichten gesamt", r.getTotalMessageCount()));
-                p.add(Prop.of("Größe", Formats.bytes(r.getSizeInBytes())));
-                p.add(Prop.of("Max. Größe", q.getMaxSizeInMegabytes() + " MB"));
-                p.add(Prop.of("Max. Nachrichtengröße", q.getMaxMessageSizeInKilobytes() + " KB"));
+                p.add(Prop.of("Active messages", r.getActiveMessageCount()));
+                p.add(Prop.of("Dead-letter messages", r.getDeadLetterMessageCount()));
+                p.add(Prop.of("Scheduled messages", r.getScheduledMessageCount()));
+                p.add(Prop.of("Transfer messages", r.getTransferMessageCount()));
+                p.add(Prop.of("Transfer dead-letter messages", r.getTransferDeadLetterMessageCount()));
+                p.add(Prop.of("Total messages", r.getTotalMessageCount()));
+                p.add(Prop.of("Size", Formats.bytes(r.getSizeInBytes())));
+                p.add(Prop.of("Max size", q.getMaxSizeInMegabytes() + " MB"));
+                p.add(Prop.of("Max message size", q.getMaxMessageSizeInKilobytes() + " KB"));
                 p.add(Prop.of("Lock Duration", Formats.duration(q.getLockDuration())));
                 p.add(Prop.of("Max Delivery Count", q.getMaxDeliveryCount()));
                 p.add(Prop.of("Default Message TTL", Formats.duration(q.getDefaultMessageTimeToLive())));
                 p.add(Prop.of("Auto Delete On Idle", Formats.duration(q.getAutoDeleteOnIdle())));
-                p.add(Prop.of("Sessions erforderlich", q.isSessionRequired()));
-                p.add(Prop.of("Duplikaterkennung", q.isDuplicateDetectionRequired()));
-                p.add(Prop.of("Duplikaterkennung Zeitfenster", Formats.duration(q.getDuplicateDetectionHistoryTimeWindow())));
-                p.add(Prop.of("Dead Lettering bei Ablauf", q.isDeadLetteringOnMessageExpiration()));
-                p.add(Prop.of("Partitionierung", q.isPartitioningEnabled()));
+                p.add(Prop.of("Requires session", q.isSessionRequired()));
+                p.add(Prop.of("Duplicate detection", q.isDuplicateDetectionRequired()));
+                p.add(Prop.of("Duplicate detection window", Formats.duration(q.getDuplicateDetectionHistoryTimeWindow())));
+                p.add(Prop.of("Dead lettering on expiration", q.isDeadLetteringOnMessageExpiration()));
+                p.add(Prop.of("Partitioning", q.isPartitioningEnabled()));
                 p.add(Prop.of("Batched Operations", q.isBatchedOperationsEnabled()));
                 p.add(Prop.of("Forward To", q.getForwardTo()));
                 p.add(Prop.of("Forward Dead-Lettered To", q.getForwardDeadLetteredMessagesTo()));
                 p.add(Prop.of("User Metadata", q.getUserMetadata()));
-                p.add(Prop.of("Erstellt", Formats.dateTime(r.getCreatedAt())));
-                p.add(Prop.of("Geändert", Formats.dateTime(r.getUpdatedAt())));
-                p.add(Prop.of("Letzter Zugriff", Formats.dateTime(r.getAccessedAt())));
+                p.add(Prop.of("Created", Formats.dateTime(r.getCreatedAt())));
+                p.add(Prop.of("Updated", Formats.dateTime(r.getUpdatedAt())));
+                p.add(Prop.of("Last accessed", Formats.dateTime(r.getAccessedAt())));
             }
             case TOPIC -> {
                 TopicProperties t = admin.getTopic(ref.name());
@@ -340,21 +340,21 @@ public final class ServiceBusService {
                 p.add(Prop.of("Name", t.getName()));
                 p.add(Prop.of("Status", t.getStatus()));
                 p.add(Prop.of("Subscriptions", r.getSubscriptionCount()));
-                p.add(Prop.of("Geplante Nachrichten", r.getScheduledMessageCount()));
-                p.add(Prop.of("Größe", Formats.bytes(r.getSizeInBytes())));
-                p.add(Prop.of("Max. Größe", t.getMaxSizeInMegabytes() + " MB"));
-                p.add(Prop.of("Max. Nachrichtengröße", t.getMaxMessageSizeInKilobytes() + " KB"));
+                p.add(Prop.of("Scheduled messages", r.getScheduledMessageCount()));
+                p.add(Prop.of("Size", Formats.bytes(r.getSizeInBytes())));
+                p.add(Prop.of("Max size", t.getMaxSizeInMegabytes() + " MB"));
+                p.add(Prop.of("Max message size", t.getMaxMessageSizeInKilobytes() + " KB"));
                 p.add(Prop.of("Default Message TTL", Formats.duration(t.getDefaultMessageTimeToLive())));
                 p.add(Prop.of("Auto Delete On Idle", Formats.duration(t.getAutoDeleteOnIdle())));
-                p.add(Prop.of("Duplikaterkennung", t.isDuplicateDetectionRequired()));
-                p.add(Prop.of("Duplikaterkennung Zeitfenster", Formats.duration(t.getDuplicateDetectionHistoryTimeWindow())));
-                p.add(Prop.of("Partitionierung", t.isPartitioningEnabled()));
-                p.add(Prop.of("Ordering unterstützt", t.isOrderingSupported()));
+                p.add(Prop.of("Duplicate detection", t.isDuplicateDetectionRequired()));
+                p.add(Prop.of("Duplicate detection window", Formats.duration(t.getDuplicateDetectionHistoryTimeWindow())));
+                p.add(Prop.of("Partitioning", t.isPartitioningEnabled()));
+                p.add(Prop.of("Ordering supported", t.isOrderingSupported()));
                 p.add(Prop.of("Batched Operations", t.isBatchedOperationsEnabled()));
                 p.add(Prop.of("User Metadata", t.getUserMetadata()));
-                p.add(Prop.of("Erstellt", Formats.dateTime(r.getCreatedAt())));
-                p.add(Prop.of("Geändert", Formats.dateTime(r.getUpdatedAt())));
-                p.add(Prop.of("Letzter Zugriff", Formats.dateTime(r.getAccessedAt())));
+                p.add(Prop.of("Created", Formats.dateTime(r.getCreatedAt())));
+                p.add(Prop.of("Updated", Formats.dateTime(r.getUpdatedAt())));
+                p.add(Prop.of("Last accessed", Formats.dateTime(r.getAccessedAt())));
             }
             case SUBSCRIPTION -> {
                 SubscriptionProperties s = admin.getSubscription(ref.topic(), ref.name());
@@ -362,25 +362,25 @@ public final class ServiceBusService {
                 p.add(Prop.of("Name", s.getSubscriptionName()));
                 p.add(Prop.of("Topic", s.getTopicName()));
                 p.add(Prop.of("Status", s.getStatus()));
-                p.add(Prop.of("Aktive Nachrichten", r.getActiveMessageCount()));
-                p.add(Prop.of("Dead-Letter-Nachrichten", r.getDeadLetterMessageCount()));
-                p.add(Prop.of("Transfer-Nachrichten", r.getTransferMessageCount()));
-                p.add(Prop.of("Transfer-Dead-Letter-Nachrichten", r.getTransferDeadLetterMessageCount()));
-                p.add(Prop.of("Nachrichten gesamt", r.getTotalMessageCount()));
+                p.add(Prop.of("Active messages", r.getActiveMessageCount()));
+                p.add(Prop.of("Dead-letter messages", r.getDeadLetterMessageCount()));
+                p.add(Prop.of("Transfer messages", r.getTransferMessageCount()));
+                p.add(Prop.of("Transfer dead-letter messages", r.getTransferDeadLetterMessageCount()));
+                p.add(Prop.of("Total messages", r.getTotalMessageCount()));
                 p.add(Prop.of("Lock Duration", Formats.duration(s.getLockDuration())));
                 p.add(Prop.of("Max Delivery Count", s.getMaxDeliveryCount()));
                 p.add(Prop.of("Default Message TTL", Formats.duration(s.getDefaultMessageTimeToLive())));
                 p.add(Prop.of("Auto Delete On Idle", Formats.duration(s.getAutoDeleteOnIdle())));
-                p.add(Prop.of("Sessions erforderlich", s.isSessionRequired()));
-                p.add(Prop.of("Dead Lettering bei Ablauf", s.isDeadLetteringOnMessageExpiration()));
-                p.add(Prop.of("Dead Lettering bei Filterfehlern", s.isDeadLetteringOnFilterEvaluationExceptions()));
+                p.add(Prop.of("Requires session", s.isSessionRequired()));
+                p.add(Prop.of("Dead lettering on expiration", s.isDeadLetteringOnMessageExpiration()));
+                p.add(Prop.of("Dead lettering on filter errors", s.isDeadLetteringOnFilterEvaluationExceptions()));
                 p.add(Prop.of("Batched Operations", s.isBatchedOperationsEnabled()));
                 p.add(Prop.of("Forward To", s.getForwardTo()));
                 p.add(Prop.of("Forward Dead-Lettered To", s.getForwardDeadLetteredMessagesTo()));
                 p.add(Prop.of("User Metadata", s.getUserMetadata()));
-                p.add(Prop.of("Erstellt", Formats.dateTime(r.getCreatedAt())));
-                p.add(Prop.of("Geändert", Formats.dateTime(r.getUpdatedAt())));
-                p.add(Prop.of("Letzter Zugriff", Formats.dateTime(r.getAccessedAt())));
+                p.add(Prop.of("Created", Formats.dateTime(r.getCreatedAt())));
+                p.add(Prop.of("Updated", Formats.dateTime(r.getUpdatedAt())));
+                p.add(Prop.of("Last accessed", Formats.dateTime(r.getAccessedAt())));
             }
         }
         return p;
@@ -476,7 +476,7 @@ public final class ServiceBusService {
     /** Sendet die Nachricht(en) an eine Queue oder ein Topic. Liefert die Anzahl gesendeter Nachrichten. */
     public int send(EntityRef target, SendRequest req) {
         if (!target.isSendable()) {
-            throw new IllegalArgumentException("An " + target + " kann nicht gesendet werden.");
+            throw new IllegalArgumentException("Cannot send to " + target + ".");
         }
         try (ServiceBusSenderClient sender = sender(target)) {
             ServiceBusMessageBatch batch = sender.createMessageBatch();
@@ -484,13 +484,13 @@ public final class ServiceBusService {
                 ServiceBusMessage msg = buildMessage(req, i);
                 if (!batch.tryAddMessage(msg)) {
                     if (batch.getCount() == 0) {
-                        throw new IllegalArgumentException("Nachricht ist zu groß für einen Batch ("
-                                + batch.getMaxSizeInBytes() + " Bytes).");
+                        throw new IllegalArgumentException("Message is too large for a batch ("
+                                + batch.getMaxSizeInBytes() + " bytes).");
                     }
                     sender.sendMessages(batch);
                     batch = sender.createMessageBatch();
                     if (!batch.tryAddMessage(msg)) {
-                        throw new IllegalArgumentException("Nachricht ist zu groß für einen Batch.");
+                        throw new IllegalArgumentException("Message is too large for a batch.");
                     }
                 }
             }
@@ -609,7 +609,7 @@ public final class ServiceBusService {
      */
     public int resubmitDeadLetters(EntityRef ref, Set<Long> sequenceNumbers) {
         if (!ref.isReceivable()) {
-            throw new IllegalArgumentException("Für " + ref + " gibt es keine Dead-Letter-Queue.");
+            throw new IllegalArgumentException("There is no dead-letter queue for " + ref + ".");
         }
         EntityRef target = ref.type() == EntityType.SUBSCRIPTION ? EntityRef.topic(ref.topic()) : ref;
         try (ServiceBusSenderClient sender = sender(target);
@@ -671,12 +671,12 @@ public final class ServiceBusService {
 
     private void checkReceivable(EntityRef ref, boolean deadLetter) {
         if (!ref.isReceivable()) {
-            throw new IllegalArgumentException("Von einem Topic kann nicht direkt empfangen werden. "
-                    + "Bitte eine Subscription auswählen.");
+            throw new IllegalArgumentException("Cannot receive directly from a topic. "
+                    + "Please select a subscription.");
         }
         if (!deadLetter && requiresSessionOrFalse(ref)) {
-            throw new UnsupportedOperationException(ref + " erfordert Sessions. Das Lesen session-basierter "
-                    + "Nachrichten wird in dieser Version nur für die Dead-Letter-Queue unterstützt.");
+            throw new UnsupportedOperationException(ref + " requires sessions. Reading session-based messages is "
+                    + "currently only supported for the dead-letter queue.");
         }
     }
 

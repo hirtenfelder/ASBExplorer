@@ -30,7 +30,7 @@ public final class SendMessageDialog extends FormDialog<SendRequest> {
     private final Spinner<Integer> count;
 
     public SendMessageDialog(Window owner, EntityRef target, MessageInfo template) {
-        super(owner, "Nachricht senden", "Nachricht an " + target + " senden", "Senden");
+        super(owner, "Send message", "Send a message to " + target, "Send");
 
         body.setPrefRowCount(10);
         body.setPrefColumnCount(60);
@@ -44,21 +44,21 @@ public final class SendMessageDialog extends FormDialog<SendRequest> {
         contentType.setValue("application/json");
         addRow("Content Type:", contentType);
 
-        messageId = addText("Message ID:", "", "leer = zufällige UUID");
+        messageId = addText("Message ID:", "", "empty = random UUID");
         subject = addText("Subject (Label):", "", "optional");
         correlationId = addText("Correlation ID:", "", "optional");
-        sessionId = addText("Session ID:", "", "erforderlich bei session-basierten Entities");
+        sessionId = addText("Session ID:", "", "required for session-enabled entities");
         to = addText("To:", "", "optional");
         replyTo = addText("Reply To:", "", "optional");
-        ttl = addText("Time To Live:", "", "leer = Default der Entity, z.B. 01:00:00");
-        delay = addText("Zustellung verzögern:", "", "leer = sofort, z.B. 00:05:00 (Scheduled Message)");
+        ttl = addText("Time To Live:", "", "empty = entity default, e.g. 01:00:00");
+        delay = addText("Delay delivery:", "", "empty = immediately, e.g. 00:05:00 (scheduled message)");
 
         properties.setPrefRowCount(4);
-        properties.setPromptText("key=value (eine pro Zeile)");
+        properties.setPromptText("key=value (one per line)");
         properties.getStyleClass().add("mono");
         addRow("Application Properties:", properties);
 
-        count = addSpinner("Anzahl:", 1, 100_000, 1);
+        count = addSpinner("Count:", 1, 100_000, 1);
 
         if (template != null) {
             body.setText(template.binaryBody() ? "" : template.body());
@@ -93,8 +93,8 @@ public final class SendMessageDialog extends FormDialog<SendRequest> {
                 Formats.emptyToNull(to.getText()),
                 Formats.emptyToNull(replyTo.getText()),
                 duration(ttl, "Time To Live"),
-                duration(delay, "Zustellung verzögern"),
+                duration(delay, "Delay delivery"),
                 props,
-                spinnerValue(count, "Anzahl"));
+                spinnerValue(count, "Count"));
     }
 }

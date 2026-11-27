@@ -47,7 +47,7 @@ public final class MessageBrowser extends BorderPane {
     private final ObservableList<MessageInfo> messages = FXCollections.observableArrayList();
     private final TableView<MessageInfo> table = new TableView<>(messages);
     private final TextArea body = new TextArea();
-    private final CheckBox formatJson = new CheckBox("JSON formatieren");
+    private final CheckBox formatJson = new CheckBox("Format JSON");
     private final PropertyTable properties = new PropertyTable();
     private final Spinner<Integer> count = new Spinner<>(1, 100_000, 100);
     private final Label info = new Label();
@@ -68,18 +68,18 @@ public final class MessageBrowser extends BorderPane {
         peek.setOnAction(e -> peek());
         Button receive = new Button("Receive & Delete…");
         receive.setOnAction(e -> receiveAndDelete());
-        Button deleteSelected = new Button("Ausgewählte löschen…");
+        Button deleteSelected = new Button("Delete selected…");
         deleteSelected.disableProperty().bind(noSelection);
         deleteSelected.setOnAction(e -> deleteSelected());
-        Button purge = new Button("Alle löschen (Purge)…");
+        Button purge = new Button("Delete all (purge)…");
         purge.setOnAction(e -> purge());
 
-        ToolBar toolbar = new ToolBar(new Label("Anzahl:"), count, peek, receive, new Separator(), deleteSelected);
+        ToolBar toolbar = new ToolBar(new Label("Count:"), count, peek, receive, new Separator(), deleteSelected);
         if (deadLetter) {
-            Button resubmitSelected = new Button("Ausgewählte resubmitten…");
+            Button resubmitSelected = new Button("Resubmit selected…");
             resubmitSelected.disableProperty().bind(noSelection);
             resubmitSelected.setOnAction(e -> resubmit(true));
-            Button resubmitAll = new Button("Alle resubmitten…");
+            Button resubmitAll = new Button("Resubmit all…");
             resubmitAll.setOnAction(e -> resubmit(false));
             toolbar.getItems().addAll(resubmitSelected, resubmitAll);
         }
@@ -94,10 +94,10 @@ public final class MessageBrowser extends BorderPane {
         body.getStyleClass().add("mono");
         formatJson.setSelected(true);
         formatJson.selectedProperty().addListener((obs, o, n) -> showSelected());
-        Button copyBody = new Button("Body kopieren");
+        Button copyBody = new Button("Copy body");
         copyBody.disableProperty().bind(notSingle);
         copyBody.setOnAction(e -> copy(body.getText()));
-        Button resend = new Button("Als neue Nachricht senden…");
+        Button resend = new Button("Send as new message…");
         resend.disableProperty().bind(notSingle);
         resend.setOnAction(e -> resendSelected());
         HBox bodyBar = new HBox(8, new Label("Body"), formatJson, copyBody, resend);
@@ -116,26 +116,26 @@ public final class MessageBrowser extends BorderPane {
                 (javafx.collections.ListChangeListener<MessageInfo>) c -> showSelected());
 
         ContextMenu menu = new ContextMenu();
-        MenuItem miCopyId = new MenuItem("Message ID kopieren");
+        MenuItem miCopyId = new MenuItem("Copy message ID");
         miCopyId.setOnAction(e -> {
             MessageInfo m = table.getSelectionModel().getSelectedItem();
             if (m != null) {
                 copy(m.messageId());
             }
         });
-        MenuItem miResend = new MenuItem("Als neue Nachricht senden…");
+        MenuItem miResend = new MenuItem("Send as new message…");
         miResend.setOnAction(e -> resendSelected());
-        MenuItem miDelete = new MenuItem("Löschen…");
+        MenuItem miDelete = new MenuItem("Delete…");
         miDelete.setOnAction(e -> deleteSelected());
         menu.getItems().addAll(miCopyId, miResend, new SeparatorMenuItem(), miDelete);
         table.setContextMenu(menu);
 
-        info.setText("Noch nicht geladen – „Peek“ klicken");
+        info.setText("Not loaded yet – click “Peek”");
     }
 
     private void buildTable() {
         table.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-        table.setPlaceholder(new Label("Keine Nachrichten geladen"));
+        table.setPlaceholder(new Label("No messages loaded"));
         table.getColumns().add(column("Seq #", 80, m -> m.sequenceNumber()));
         table.getColumns().add(column("Message ID", 220, MessageInfo::messageId));
         table.getColumns().add(column("Subject", 140, MessageInfo::subject));
@@ -143,10 +143,10 @@ public final class MessageBrowser extends BorderPane {
         table.getColumns().add(column("Delivery #", 75, m -> m.deliveryCount()));
         table.getColumns().add(column("Content Type", 120, MessageInfo::contentType));
         table.getColumns().add(column("Session ID", 110, MessageInfo::sessionId));
-        table.getColumns().add(column("Größe", 80, m -> Formats.bytes(m.bodySize())));
+        table.getColumns().add(column("Size", 80, m -> Formats.bytes(m.bodySize())));
         if (deadLetter) {
-            table.getColumns().add(column("Dead-Letter-Grund", 180, MessageInfo::deadLetterReason));
-            table.getColumns().add(column("Fehlerbeschreibung", 220, MessageInfo::deadLetterDescription));
+            table.getColumns().add(column("Dead-letter reason", 180, MessageInfo::deadLetterReason));
+            table.getColumns().add(column("Error description", 220, MessageInfo::deadLetterDescription));
         }
     }
 
@@ -158,7 +158,7 @@ public final class MessageBrowser extends BorderPane {
     }
 
     private String queueName() {
-        return (deadLetter ? "Dead-Letter-Queue von " : "") + ref;
+        return (deadLetter ? "dead-letter queue of " : "") + ref;
     }
 
     private int requestedCount() {
@@ -176,7 +176,7 @@ public final class MessageBrowser extends BorderPane {
         int max = requestedCount();
         host.runner().run("Peek " + queueName(), () -> host.service().peek(ref, deadLetter, max), list -> {
             messages.setAll(list);
-            info.setText(list.size() + " Nachricht(en) – Peek, nichts wurde verändert");
+            info.setText(list.size() + " message(s) – peek, nothing was changed");
             host.entityChanged(ref);
         });
     }
@@ -184,14 +184,14 @@ public final class MessageBrowser extends BorderPane {
     private void receiveAndDelete() {
         int max = requestedCount();
         if (!Dialogs.confirm(host.window(), "Receive & Delete",
-                "Bis zu " + max + " Nachricht(en) aus der " + queueName() + " empfangen und dabei ENDGÜLTIG löschen?",
-                "Empfangen & löschen")) {
+                "Receive up to " + max + " message(s) from " + queueName() + " and delete them PERMANENTLY?",
+                "Receive & delete")) {
             return;
         }
         host.runner().run("Receive & Delete " + queueName(),
                 () -> host.service().receiveAndDelete(ref, deadLetter, max), list -> {
                     messages.setAll(list);
-                    info.setText(list.size() + " Nachricht(en) empfangen und gelöscht");
+                    info.setText(list.size() + " message(s) received and deleted");
                     host.entityChanged(ref);
                 });
     }
@@ -201,20 +201,20 @@ public final class MessageBrowser extends BorderPane {
         if (seqs.isEmpty()) {
             return;
         }
-        String extra = deadLetter ? "" : "\n\nHinweis: Andere Nachrichten werden dabei kurz gesperrt und wieder "
-                + "freigegeben; ihr Delivery Count erhöht sich.";
-        if (!Dialogs.confirm(host.window(), "Nachrichten löschen",
-                seqs.size() + " ausgewählte Nachricht(en) aus der " + queueName() + " löschen?" + extra, "Löschen")) {
+        String extra = deadLetter ? "" : "\n\nNote: Other messages are briefly locked and released again; "
+                + "their delivery count increases.";
+        if (!Dialogs.confirm(host.window(), "Delete messages",
+                "Delete " + seqs.size() + " selected message(s) from " + queueName() + "?" + extra, "Delete")) {
             return;
         }
-        host.runner().run("Löschen in " + queueName(), () -> host.service().deleteMessages(ref, deadLetter, seqs),
+        host.runner().run("Deleting in " + queueName(), () -> host.service().deleteMessages(ref, deadLetter, seqs),
                 deleted -> {
                     messages.removeIf(m -> seqs.contains(m.sequenceNumber()));
-                    info.setText(deleted + " von " + seqs.size() + " Nachricht(en) gelöscht");
+                    info.setText(deleted + " of " + seqs.size() + " message(s) deleted");
                     if (deleted < seqs.size()) {
-                        Dialogs.info(host.window(), "Nachrichten löschen", deleted + " von " + seqs.size()
-                                + " Nachricht(en) wurden gefunden und gelöscht. Die übrigen existieren nicht mehr "
-                                + "oder waren gesperrt.");
+                        Dialogs.info(host.window(), "Delete messages", deleted + " of " + seqs.size()
+                                + " message(s) were found and deleted. The others no longer exist "
+                                + "or were locked.");
                     }
                     host.entityChanged(ref);
                 });
@@ -222,21 +222,21 @@ public final class MessageBrowser extends BorderPane {
 
     private void resubmit(boolean selectedOnly) {
         Set<Long> seqs = selectedOnly ? selectedSequenceNumbers() : null;
-        String what = selectedOnly ? seqs.size() + " ausgewählte Dead-Letter-Nachricht(en)" : "ALLE Dead-Letter-Nachrichten";
+        String what = selectedOnly ? seqs.size() + " selected dead-letter message(s)" : "ALL dead-letter messages";
         String target = ref.type() == EntityType.SUBSCRIPTION
-                ? "das Topic '" + ref.topic() + "' (alle passenden Subscriptions erhalten sie erneut!)"
-                : "die Queue '" + ref.name() + "'";
-        if (!Dialogs.confirm(host.window(), "Resubmit", what + " an " + target
-                + " zurücksenden und aus der Dead-Letter-Queue entfernen?", "Resubmit")) {
+                ? "topic '" + ref.topic() + "' (all matching subscriptions will receive them again!)"
+                : "queue '" + ref.name() + "'";
+        if (!Dialogs.confirm(host.window(), "Resubmit", "Send " + what + " back to " + target
+                + " and remove them from the dead-letter queue?", "Resubmit")) {
             return;
         }
-        host.runner().run("Resubmit aus " + queueName(), () -> host.service().resubmitDeadLetters(ref, seqs), n -> {
+        host.runner().run("Resubmitting from " + queueName(), () -> host.service().resubmitDeadLetters(ref, seqs), n -> {
             if (seqs == null) {
                 messages.clear();
             } else {
                 messages.removeIf(m -> seqs.contains(m.sequenceNumber()));
             }
-            info.setText(n + " Nachricht(en) resubmitted");
+            info.setText(n + " message(s) resubmitted");
             host.entityChanged(ref);
             if (ref.type() == EntityType.SUBSCRIPTION) {
                 host.entityChanged(EntityRef.topic(ref.topic()));
@@ -246,14 +246,14 @@ public final class MessageBrowser extends BorderPane {
 
     private void purge() {
         if (!Dialogs.confirm(host.window(), "Purge",
-                "ALLE Nachrichten aus der " + queueName() + " endgültig löschen?", "Alle löschen")) {
+                "Permanently delete ALL messages from " + queueName() + "?", "Delete all")) {
             return;
         }
         host.runner().run("Purge " + queueName(),
-                () -> host.service().purge(ref, deadLetter, n -> host.runner().status("Purge " + queueName() + ": " + n + " gelöscht …")),
+                () -> host.service().purge(ref, deadLetter, n -> host.runner().status("Purge " + queueName() + ": " + n + " deleted …")),
                 n -> {
                     messages.clear();
-                    info.setText(n + " Nachricht(en) gelöscht");
+                    info.setText(n + " message(s) deleted");
                     host.entityChanged(ref);
                 });
     }

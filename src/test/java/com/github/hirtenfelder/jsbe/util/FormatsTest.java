@@ -35,7 +35,7 @@ class FormatsTest {
     void formatsDurations() {
         assertEquals("00:01:00", Formats.duration(Duration.ofMinutes(1)));
         assertEquals("14.00:00:00", Formats.duration(Duration.ofDays(14)));
-        assertEquals("unbegrenzt", Formats.duration(Duration.ofDays(10675199)));
+        assertEquals("unlimited", Formats.duration(Duration.ofDays(10675199)));
         assertEquals("", Formats.duration(null));
     }
 

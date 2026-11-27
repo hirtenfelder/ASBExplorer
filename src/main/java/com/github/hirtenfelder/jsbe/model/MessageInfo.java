@@ -86,7 +86,7 @@ public record MessageInfo(
         list.add(Prop.of("TimeToLive", Formats.duration(timeToLive)));
         list.add(Prop.of("DeliveryCount", deliveryCount));
         list.add(Prop.of("State", state));
-        list.add(Prop.of("Body-Größe", Formats.bytes(bodySize)));
+        list.add(Prop.of("Body size", Formats.bytes(bodySize)));
         if (deadLetterReason != null || deadLetterDescription != null || deadLetterSource != null) {
             list.add(Prop.of("DeadLetterReason", deadLetterReason));
             list.add(Prop.of("DeadLetterErrorDescription", deadLetterDescription));
@@ -114,8 +114,8 @@ public record MessageInfo(
                 } catch (CharacterCodingException e) {
                     int shown = Math.min(bytes.length, MAX_HEX_BYTES);
                     String hex = HexFormat.ofDelimiter(" ").formatHex(bytes, 0, shown);
-                    String suffix = shown < bytes.length ? "\n… (" + (bytes.length - shown) + " weitere Bytes)" : "";
-                    return new Body("[Binärdaten, Hex]\n" + hex + suffix, bytes.length, true);
+                    String suffix = shown < bytes.length ? "\n… (" + (bytes.length - shown) + " more bytes)" : "";
+                    return new Body("[Binary data, hex]\n" + hex + suffix, bytes.length, true);
                 }
             }
             case VALUE -> {
@@ -127,7 +127,7 @@ public record MessageInfo(
                 return new Body(text, text.length(), false);
             }
             default -> {
-                return new Body("[Unbekannter Body-Typ: " + body.getBodyType() + "]", 0, true);
+                return new Body("[Unknown body type: " + body.getBodyType() + "]", 0, true);
             }
         }
     }

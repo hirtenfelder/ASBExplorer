@@ -24,20 +24,20 @@ public record ConnectionInfo(
 
     public static ConnectionInfo parse(String connectionString) {
         if (connectionString == null || connectionString.isBlank()) {
-            throw new IllegalArgumentException("Connection String ist leer.");
+            throw new IllegalArgumentException("Connection string is empty.");
         }
         String cs = connectionString.strip();
         Map<String, String> parts = parseParts(cs);
 
         String endpoint = parts.get("endpoint");
         if (endpoint == null || endpoint.isBlank()) {
-            throw new IllegalArgumentException("Connection String enthält keinen 'Endpoint'.");
+            throw new IllegalArgumentException("Connection string does not contain an 'Endpoint'.");
         }
         boolean hasKey = parts.containsKey("sharedaccesskey") && parts.containsKey("sharedaccesskeyname");
         boolean hasSas = parts.containsKey("sharedaccesssignature");
         if (!hasKey && !hasSas) {
             throw new IllegalArgumentException(
-                    "Connection String benötigt 'SharedAccessKeyName' + 'SharedAccessKey' oder 'SharedAccessSignature'.");
+                    "Connection string requires 'SharedAccessKeyName' + 'SharedAccessKey' or 'SharedAccessSignature'.");
         }
 
         String entityPath = parts.get("entitypath");
@@ -46,8 +46,8 @@ public record ConnectionInfo(
             if (entityPath.isEmpty()) {
                 entityPath = null;
             } else if (entityPath.contains("/")) {
-                throw new IllegalArgumentException("EntityPath '" + entityPath + "' wird nicht unterstützt. "
-                        + "Erwartet wird der Name einer Queue oder eines Topics.");
+                throw new IllegalArgumentException("EntityPath '" + entityPath + "' is not supported. "
+                        + "Expected the name of a queue or topic.");
             }
         }
 
@@ -55,13 +55,13 @@ public record ConnectionInfo(
         try {
             host = URI.create(endpoint).getHost();
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("Ungültiger Endpoint: " + endpoint, e);
+            throw new IllegalArgumentException("Invalid endpoint: " + endpoint, e);
         }
         if (host == null) {
-            throw new IllegalArgumentException("Ungültiger Endpoint: " + endpoint);
+            throw new IllegalArgumentException("Invalid endpoint: " + endpoint);
         }
         boolean emulator = "true".equalsIgnoreCase(parts.get("usedevelopmentemulator"));
-        String keyName = hasKey ? parts.get("sharedaccesskeyname") : "(SAS-Token)";
+        String keyName = hasKey ? parts.get("sharedaccesskeyname") : "(SAS token)";
         return new ConnectionInfo(cs, endpoint, host, keyName,
                 hasKey ? parts.get("sharedaccesskey") : null,
                 hasSas ? parts.get("sharedaccesssignature") : null,
@@ -77,7 +77,7 @@ public record ConnectionInfo(
             }
             int eq = segment.indexOf('=');
             if (eq <= 0) {
-                throw new IllegalArgumentException("Ungültiges Segment im Connection String: '" + segment + "'");
+                throw new IllegalArgumentException("Invalid segment in connection string: '" + segment + "'");
             }
             parts.put(segment.substring(0, eq).strip().toLowerCase(Locale.ROOT), segment.substring(eq + 1).strip());
         }

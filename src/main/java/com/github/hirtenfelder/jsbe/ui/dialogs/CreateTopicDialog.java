@@ -24,16 +24,16 @@ public final class CreateTopicDialog extends FormDialog<CreateTopicDialog.Result
     private final CheckBox batched;
 
     public CreateTopicDialog(Window owner) {
-        super(owner, "Neues Topic", "Neues Topic anlegen", "Anlegen");
-        name = addText("Name:", "", "z.B. events");
-        maxSize = addRow("Max. Größe (MB):", CreateQueueDialog.sizeCombo());
-        defaultTtl = addText("Default Message TTL:", "", "leer = Standard (unbegrenzt)");
-        autoDelete = addText("Auto Delete On Idle:", "", "leer = nie");
-        duplicateDetection = addCheck("Duplikaterkennung", false);
-        duplicateWindow = addText("Duplikat-Zeitfenster:", "00:10:00", "hh:mm:ss");
+        super(owner, "New topic", "Create a new topic", "Create");
+        name = addText("Name:", "", "e.g. events");
+        maxSize = addRow("Max size (MB):", CreateQueueDialog.sizeCombo());
+        defaultTtl = addText("Default Message TTL:", "", "empty = default (unlimited)");
+        autoDelete = addText("Auto Delete On Idle:", "", "empty = never");
+        duplicateDetection = addCheck("Duplicate detection", false);
+        duplicateWindow = addText("Duplicate detection window:", "00:10:00", "hh:mm:ss");
         duplicateWindow.disableProperty().bind(duplicateDetection.selectedProperty().not());
-        partitioning = addCheck("Partitionierung", false);
-        ordering = addCheck("Ordering unterstützen", false);
+        partitioning = addCheck("Partitioning", false);
+        ordering = addCheck("Support ordering", false);
         batched = addCheck("Batched Operations", true);
         setOnShown(e -> name.requestFocus());
     }
@@ -53,7 +53,7 @@ public final class CreateTopicDialog extends FormDialog<CreateTopicDialog.Result
         }
         o.setDuplicateDetectionRequired(duplicateDetection.isSelected());
         if (duplicateDetection.isSelected()) {
-            Duration window = duration(duplicateWindow, "Duplikat-Zeitfenster");
+            Duration window = duration(duplicateWindow, "Duplicate detection window");
             if (window != null) {
                 o.setDuplicateDetectionHistoryTimeWindow(window);
             }

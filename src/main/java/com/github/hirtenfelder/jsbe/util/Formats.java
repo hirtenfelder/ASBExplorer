@@ -35,7 +35,7 @@ public final class Formats {
             return "";
         }
         if (d.compareTo(UNLIMITED_THRESHOLD) >= 0) {
-            return "unbegrenzt";
+            return "unlimited";
         }
         long days = d.toDays();
         String time = String.format(Locale.ROOT, "%02d:%02d:%02d", d.toHoursPart(), d.toMinutesPart(), d.toSecondsPart());
@@ -75,7 +75,7 @@ public final class Formats {
             int minutes = Integer.parseInt(m.group(3));
             int seconds = Integer.parseInt(m.group(4));
             if (minutes > 59 || seconds > 59 || (m.group(1) != null && hours > 23)) {
-                throw new IllegalArgumentException("Ungültige Dauer: " + text);
+                throw new IllegalArgumentException("Invalid duration: " + text);
             }
             Duration d = Duration.ofDays(days).plusHours(hours).plusMinutes(minutes).plusSeconds(seconds);
             if (m.group(5) != null) {
@@ -88,7 +88,7 @@ public final class Formats {
             return Duration.parse(s.toUpperCase(Locale.ROOT));
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException(
-                    "Ungültige Dauer: '" + text + "'. Erlaubt: Sekunden, hh:mm:ss, d.hh:mm:ss oder ISO-8601 (PT5M).", e);
+                    "Invalid duration: '" + text + "'. Allowed: seconds, hh:mm:ss, d.hh:mm:ss or ISO-8601 (PT5M).", e);
         }
     }
 
@@ -109,7 +109,7 @@ public final class Formats {
             }
             int eq = line.indexOf('=');
             if (eq <= 0) {
-                throw new IllegalArgumentException("Zeile " + (i + 1) + ": erwartet 'key=value', gefunden '" + line + "'");
+                throw new IllegalArgumentException("Line " + (i + 1) + ": expected 'key=value', found '" + line + "'");
             }
             result.put(line.substring(0, eq).strip(), line.substring(eq + 1).strip());
         }

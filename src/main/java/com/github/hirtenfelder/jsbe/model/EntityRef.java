@@ -12,7 +12,7 @@ public record EntityRef(EntityType type, String name, String topic) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(name, "name");
         if (type == EntityType.SUBSCRIPTION && topic == null) {
-            throw new IllegalArgumentException("Subscription benötigt einen Topic-Namen");
+            throw new IllegalArgumentException("Subscription requires a topic name");
         }
     }
 
@@ -52,14 +52,14 @@ public record EntityRef(EntityType type, String name, String topic) {
     public static EntityRef decode(String text) {
         int colon = text.indexOf(':');
         if (colon <= 0 || colon == text.length() - 1) {
-            throw new IllegalArgumentException("Ungültige Entity: " + text);
+            throw new IllegalArgumentException("Invalid entity: " + text);
         }
         EntityType type = EntityType.valueOf(text.substring(0, colon));
         String rest = text.substring(colon + 1);
         if (type == EntityType.SUBSCRIPTION) {
             int slash = rest.indexOf('/');
             if (slash <= 0 || slash == rest.length() - 1) {
-                throw new IllegalArgumentException("Ungültige Subscription: " + text);
+                throw new IllegalArgumentException("Invalid subscription: " + text);
             }
             return subscription(rest.substring(0, slash), rest.substring(slash + 1));
         }

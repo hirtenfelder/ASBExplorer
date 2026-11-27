@@ -31,19 +31,19 @@ public final class CreateQueueDialog extends FormDialog<CreateQueueDialog.Result
     private final TextField forwardDlqTo;
 
     public CreateQueueDialog(Window owner) {
-        super(owner, "Neue Queue", "Neue Queue anlegen", "Anlegen");
-        name = addText("Name:", "", "z.B. orders");
-        maxSize = addRow("Max. Größe (MB):", sizeCombo());
+        super(owner, "New queue", "Create a new queue", "Create");
+        name = addText("Name:", "", "e.g. orders");
+        maxSize = addRow("Max size (MB):", sizeCombo());
         lockDuration = addText("Lock Duration:", "00:01:00", "hh:mm:ss");
         maxDelivery = addSpinner("Max Delivery Count:", 1, 2000, 10);
-        defaultTtl = addText("Default Message TTL:", "", "leer = Standard (unbegrenzt), z.B. 14.00:00:00");
-        autoDelete = addText("Auto Delete On Idle:", "", "leer = nie");
-        session = addCheck("Sessions erforderlich", false);
-        duplicateDetection = addCheck("Duplikaterkennung", false);
-        duplicateWindow = addText("Duplikat-Zeitfenster:", "00:10:00", "hh:mm:ss");
+        defaultTtl = addText("Default Message TTL:", "", "empty = default (unlimited), e.g. 14.00:00:00");
+        autoDelete = addText("Auto Delete On Idle:", "", "empty = never");
+        session = addCheck("Requires session", false);
+        duplicateDetection = addCheck("Duplicate detection", false);
+        duplicateWindow = addText("Duplicate detection window:", "00:10:00", "hh:mm:ss");
         duplicateWindow.disableProperty().bind(duplicateDetection.selectedProperty().not());
-        deadLetterOnExpiration = addCheck("Dead Lettering bei Ablauf", false);
-        partitioning = addCheck("Partitionierung", false);
+        deadLetterOnExpiration = addCheck("Dead lettering on expiration", false);
+        partitioning = addCheck("Partitioning", false);
         batched = addCheck("Batched Operations", true);
         forwardTo = addText("Forward To:", "", "optional");
         forwardDlqTo = addText("Forward Dead-Lettered To:", "", "optional");
@@ -60,9 +60,9 @@ public final class CreateQueueDialog extends FormDialog<CreateQueueDialog.Result
     }
 
     static int sizeValue(ComboBox<String> combo) {
-        Integer v = parseIntOrNull(combo.getEditor().getText(), "Max. Größe");
+        Integer v = parseIntOrNull(combo.getEditor().getText(), "Max size");
         if (v == null || v <= 0) {
-            throw new IllegalArgumentException("Max. Größe muss eine positive Zahl sein.");
+            throw new IllegalArgumentException("Max size must be a positive number.");
         }
         return v;
     }
@@ -88,7 +88,7 @@ public final class CreateQueueDialog extends FormDialog<CreateQueueDialog.Result
         o.setSessionRequired(session.isSelected());
         o.setDuplicateDetectionRequired(duplicateDetection.isSelected());
         if (duplicateDetection.isSelected()) {
-            Duration window = duration(duplicateWindow, "Duplikat-Zeitfenster");
+            Duration window = duration(duplicateWindow, "Duplicate detection window");
             if (window != null) {
                 o.setDuplicateDetectionHistoryTimeWindow(window);
             }

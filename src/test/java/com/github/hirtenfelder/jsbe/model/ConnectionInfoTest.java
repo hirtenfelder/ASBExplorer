@@ -32,7 +32,7 @@ class ConnectionInfoTest {
     @Test
     void acceptsSasToken() {
         ConnectionInfo info = ConnectionInfo.parse("Endpoint=sb://x.servicebus.windows.net/;SharedAccessSignature=SharedAccessSignature sr=x&sig=y");
-        assertEquals("(SAS-Token)", info.keyName());
+        assertEquals("(SAS token)", info.keyName());
     }
 
     @Test

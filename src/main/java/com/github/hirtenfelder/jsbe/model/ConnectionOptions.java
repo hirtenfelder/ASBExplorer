@@ -14,7 +14,7 @@ public record ConnectionOptions(String connectionString, EntityType entityType, 
 
     public ConnectionOptions {
         if (entityType == EntityType.SUBSCRIPTION) {
-            throw new IllegalArgumentException("Entity-Typ muss Queue oder Topic sein");
+            throw new IllegalArgumentException("Entity type must be queue or topic");
         }
         subscriptions = subscriptions == null ? List.of() : List.copyOf(subscriptions);
     }
