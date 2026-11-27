@@ -1,6 +1,8 @@
 # JServiceBus Explorer
 
-Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with Java 25 and JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Also available as an **IntelliJ plugin** with a Service Bus tool window, so you can work with your queues and topics right inside the IDE – including remote development setups. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
+Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with Java 25 and JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
+
+Also available as an **IntelliJ plugin** with a Service Bus tool window, so you can work with your queues and topics right inside the IDE – including remote development setups.
 
 ![JServiceBus Explorer](desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
 
@@ -33,6 +35,12 @@ The IntelliJ plugin is installed via **Settings → Plugins → ⚙️ → Insta
 
 ## User interface
 
+JServiceBus Explorer comes in two variants that share the same core and offer the same features: a
+standalone desktop application (fat JAR, JavaFX) and an IntelliJ plugin. Both show the namespace as a tree
+of queues, topics and subscriptions and the details of the selected entity next to it.
+
+### fat JAR
+
 After startup, the main window opens together with the connect dialog. Once connected, the tree on the
 left shows queues, topics and subscriptions (including a filter field); the right side shows the details
 of the selected entity with its properties, messages and dead-letter queue.
@@ -42,12 +50,28 @@ queue or topic (`EntityPath=…`). For limited connection strings without the Ma
 specify the **entity type** and known **subscriptions**. **Remember connection** saves the connection
 for the next start.
 
-
-### Standalone
-
 ![Main window with connect dialog](jsbe.png)
 
 ### IntelliJ Plugin
+
+The plugin adds a **Service Bus** tool window to the right side of the IDE. The toolbar at the top
+connects and disconnects, refreshes the tree and creates new queues and topics. **Connect…** opens a list
+of saved connections plus **New Connection…**; saved connection strings are kept encrypted in the IDE
+password safe, so you only enter them once.
+
+The upper part shows the namespace with its queues, topics and subscriptions, filterable by name. Next to
+each queue and subscription you see the number of active messages and the dead-letter count, which turns
+red as soon as messages end up in the dead-letter queue. Right-click an entry to send a message, create a
+subscription, delete an entity or – for keys without the Manage right – add existing entities by name.
+
+The lower part shows the selected entity with the tabs **Properties**, **Rules** (subscriptions only),
+**Messages** and **Dead-letter**. In the message tabs you can peek, receive and delete, delete selected
+messages, purge the queue and – in the dead-letter tab – resubmit messages to their original queue or
+topic. The message body opens in an IDE editor with JSON highlighting; **Send as New Message…** uses the
+selected message as a template.
+
+The screenshot shows the dead-letter queue of a queue with ten peeked messages and the formatted JSON body
+of the selected message:
 
 ![IntelliJ plugin tool window showing dead-letter messages](jsbeijp.png)
 
