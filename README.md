@@ -1,6 +1,6 @@
 # JServiceBus Explorer
 
-MVP of an Azure Service Bus explorer in Java 25 / JavaFX, inspired by the
+Simple Azure Service Bus explorer in Java 25 / JavaFX, inspired by the
 [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
 ![JServiceBus Explorer](src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
