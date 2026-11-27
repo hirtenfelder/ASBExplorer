@@ -88,6 +88,13 @@ val fatJarTasks = fatJarPlatforms.map { (name, platform) ->
         description = "Ausführbares JAR inkl. aller Abhängigkeiten für $classifier"
         archiveClassifier = classifier
         from(sourceSets.main.get().output)
+        // Eigene Lizenz und Third-Party-Notices mit eindeutigen Namen, damit sie nicht mit den
+        // META-INF/LICENSE-Dateien der Abhängigkeiten kollidieren
+        from(rootDir) {
+            include("LICENSE", "THIRD-PARTY-NOTICES.md")
+            into("META-INF")
+            rename { "JServiceBusExplorer-$it" }
+        }
         configurations = listOf(fatJarBase, fx)
         mergeServiceFiles()
         exclude("module-info.class", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")

@@ -171,3 +171,13 @@ java tools/IconGenerator.java src/main/resources/com/github/hirtenfelder/jsbe/ic
 | `com.github.hirtenfelder.jsbe.ui` | Main window, detail views, message browser |
 | `com.github.hirtenfelder.jsbe.ui.dialogs` | Input dialogs |
 | `com.github.hirtenfelder.jsbe.util` | Formatting, duration/property parsers, JSON formatter |
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+The fat JARs bundle third-party libraries under their own licenses, among others the Azure SDK for Java
+(MIT), Netty, Jackson and Reactor (Apache 2.0) and OpenJFX (GPL v2 with Classpath Exception). See
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the complete list. Both files are also included in
+the fat JARs under `META-INF/JServiceBusExplorer-LICENSE` and
+`META-INF/JServiceBusExplorer-THIRD-PARTY-NOTICES.md`.
