@@ -3,6 +3,20 @@
 MVP eines Azure-Service-Bus-Explorers in Java 25 / JavaFX, inspiriert vom
 [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
+![JServiceBus Explorer](src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
+## Oberfläche
+
+Nach dem Start öffnet sich das Hauptfenster zusammen mit dem Verbindungsdialog. Links erscheint nach dem
+Verbinden der Baum mit Queues, Topics und Subscriptions (inkl. Filterfeld), rechts die Details der
+ausgewählten Entity mit Eigenschaften, Nachrichten und Dead-Letter-Queue.
+
+Im Verbindungsdialog wird der **Connection String** eingetragen, entweder auf Namespace-Ebene oder auf eine
+einzelne Queue bzw. ein Topic beschränkt (`EntityPath=…`). Für beschränkte Connection Strings ohne
+Manage-Recht lassen sich zusätzlich der **Entity-Typ** und bekannte **Subscriptions** angeben. Mit
+**Verbindung merken** wird die Verbindung für den nächsten Start gespeichert.
+
+![Hauptfenster mit Verbindungsdialog](jsbe.png)
+
 ## Starten
 
 ```bash
