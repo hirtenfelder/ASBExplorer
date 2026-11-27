@@ -13,11 +13,11 @@ Current version **0.3.0**:
 
 | Platform | Download |
 |---|---|
-| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-0.3.0-mac-aarch64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-mac-aarch64.jar) |
-| macOS, Intel | [JServiceBusExplorer-0.3.0-mac-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-mac-x64.jar) |
-| Linux, x86-64 | [JServiceBusExplorer-0.3.0-linux-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-linux-x64.jar) |
-| Windows, x86-64 | [JServiceBusExplorer-0.3.0-win-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-win-x64.jar) |
-| IntelliJ plugin (IDE 2026.3+) | [JServiceBusExplorer-IntelliJ-0.3.0.zip](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-IntelliJ-0.3.0.zip) |
+| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-0.3.0-mac-aarch64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-mac-aarch64.jar) |
+| macOS, Intel | [JServiceBusExplorer-0.3.0-mac-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-mac-x64.jar) |
+| Linux, x86-64 | [JServiceBusExplorer-0.3.0-linux-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-linux-x64.jar) |
+| Windows, x86-64 | [JServiceBusExplorer-0.3.0-win-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-win-x64.jar) |
+| IntelliJ plugin (IDE 2026.3+) | [JServiceBusExplorer-IntelliJ-0.3.0.zip](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-IntelliJ-0.3.0.zip) |
 
 A Java 25 runtime is required (a JRE is sufficient), e.g. [Eclipse Temurin](https://adoptium.net/):
 
