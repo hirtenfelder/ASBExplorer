@@ -6,7 +6,11 @@ The executable fat JARs (`JServiceBusExplorer-<version>-<platform>.jar`) bundle 
 libraries listed below. Each library remains under its own license; the respective license texts are
 available at the linked locations and, where provided by the library, inside the JAR under `META-INF/`.
 
-This list reflects version 0.2.0. It is generated from the resolved runtime dependencies of the
+The IntelliJ plugin (`JServiceBusExplorer-IntelliJ-<version>.zip`) bundles the same libraries except
+OpenJFX and SLF4J Simple (it uses the SLF4J API 1.7.36 required by the Azure SDK); the IntelliJ Platform
+itself is provided by the IDE.
+
+This list reflects version 0.3.0. It is generated from the resolved runtime dependencies of the
 `fatJar*` Gradle tasks.
 
 ## MIT License

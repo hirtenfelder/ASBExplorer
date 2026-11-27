@@ -20,7 +20,7 @@ import java.io.IOException;
  * Erzeugt das App-Icon (Nachrichten-Warteschlange auf einem "Bus" plus Lupe) als PNG in mehreren Größen.
  * <p>
  * Aufruf (aus dem Projektverzeichnis):
- * <pre>java tools/IconGenerator.java src/main/resources/com/github/hirtenfelder/jsbe/icons</pre>
+ * <pre>java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons</pre>
  * Gezeichnet wird in einem 1024er-Koordinatensystem, das auf die Zielgröße skaliert wird.
  */
 public class IconGenerator {

@@ -1,31 +1,35 @@
 # JServiceBus Explorer
 
-Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with Java 25 and JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
+Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with Java 25 and JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Also available as an **IntelliJ plugin** with a Service Bus tool window, so you can work with your queues and topics right inside the IDE – including remote development setups. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
-![JServiceBus Explorer](src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
+![JServiceBus Explorer](desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
 
 ## Download
 
-Ready-to-run JARs are available under
+Ready-to-run JARs and the IntelliJ plugin are available under
 [Releases](https://github.com/hirtenfelder/JServiceBusExplorer/releases/latest).
 
-Current version **0.2.0**:
+Current version **0.3.0**:
 
 | Platform | Download |
 |---|---|
-| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-0.2.0-mac-aarch64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-mac-aarch64.jar) |
-| macOS, Intel | [JServiceBusExplorer-0.2.0-mac-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-mac-x64.jar) |
-| Linux, x86-64 | [JServiceBusExplorer-0.2.0-linux-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-linux-x64.jar) |
-| Windows, x86-64 | [JServiceBusExplorer-0.2.0-win-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.2.0/JServiceBusExplorer-0.2.0-win-x64.jar) |
+| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-0.3.0-mac-aarch64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-mac-aarch64.jar) |
+| macOS, Intel | [JServiceBusExplorer-0.3.0-mac-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-mac-x64.jar) |
+| Linux, x86-64 | [JServiceBusExplorer-0.3.0-linux-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-linux-x64.jar) |
+| Windows, x86-64 | [JServiceBusExplorer-0.3.0-win-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-0.3.0-win-x64.jar) |
+| IntelliJ plugin (IDE 2026.3+) | [JServiceBusExplorer-IntelliJ-0.3.0.zip](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/0.3.0/JServiceBusExplorer-IntelliJ-0.3.0.zip) |
 
 A Java 25 runtime is required (a JRE is sufficient), e.g. [Eclipse Temurin](https://adoptium.net/):
 
 ```bash
-java -jar JServiceBusExplorer-0.2.0-mac-aarch64.jar
+java -jar JServiceBusExplorer-0.3.0-mac-aarch64.jar
 ```
 
 To find the right Mac JAR, run `uname -m` in a terminal: `arm64` → `mac-aarch64`, `x86_64` → `mac-x64`.
 More hints (e.g. if macOS blocks the JAR) under [Running a fat JAR](#running-a-fat-jar).
+
+The IntelliJ plugin is installed via **Settings → Plugins → ⚙️ → Install Plugin from Disk…**, see
+[Installing the plugin](#installing-the-plugin).
 
 ## User interface
 
@@ -38,15 +42,22 @@ queue or topic (`EntityPath=…`). For limited connection strings without the Ma
 specify the **entity type** and known **subscriptions**. **Remember connection** saves the connection
 for the next start.
 
+
+### Standalone
+
 ![Main window with connect dialog](jsbe.png)
+
+### IntelliJ Plugin
+
+![IntelliJ plugin tool window showing dead-letter messages](jsbeijp.png)
 
 ## Running from source
 
 ```bash
-./gradlew run
+./gradlew :desktop:run
 ```
 
-In IntelliJ: load `build.gradle.kts` as a Gradle project and run the Gradle task `application > run`.
+In IntelliJ: load `build.gradle.kts` as a Gradle project and run the Gradle task `desktop > application > run`.
 
 ## Building executable JARs (fat JARs)
 
@@ -85,17 +96,17 @@ A Java 25 runtime (JRE or JDK) is sufficient, e.g. [Eclipse Temurin](https://ado
 or `x86_64` (Intel → `mac-x64`).
 
 ```bash
-java -jar JServiceBusExplorer-0.2.0-mac-aarch64.jar
+java -jar JServiceBusExplorer-0.3.0-mac-aarch64.jar
 ```
 
 If macOS blocks a downloaded JAR, run:
-`xattr -d com.apple.quarantine JServiceBusExplorer-0.2.0-mac-aarch64.jar`
+`xattr -d com.apple.quarantine JServiceBusExplorer-0.3.0-mac-aarch64.jar`
 
 **Linux** – requires a graphical desktop as well as GTK 3 and Pango (usually present on desktop
 distributions, otherwise e.g. `sudo apt install libgtk-3-0 libpango-1.0-0`):
 
 ```bash
-java -jar JServiceBusExplorer-0.2.0-linux-x64.jar
+java -jar JServiceBusExplorer-0.3.0-linux-x64.jar
 ```
 
 The warning `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` is normal for
@@ -103,8 +114,42 @@ fat JARs and can be ignored.
 
 ### Version
 
-The version number is defined in `build.gradle.kts` (`version = "…"`) and appears in the file names and
-in the About dialog.
+The version number is defined in the root `build.gradle.kts` (`version = "…"`) and applies to all
+modules. It appears in the file names, in the About dialog and as the plugin version.
+
+## IntelliJ plugin
+
+The same functionality is available as an IntelliJ plugin with a **Service Bus** tool window (right side
+of the IDE). It runs inside the IDE – including remote development setups such as Cloud Workstations,
+where the desktop app cannot open a window.
+
+Differences to the desktop app:
+
+- Several connections can be saved; the connection strings are stored encrypted in the **IDE password
+  safe** (system keychain), not in plain text.
+- Message bodies are shown in an IDE editor with JSON highlighting.
+- Errors and confirmations appear as IDE notifications.
+
+**Requirements:** IntelliJ-based IDE 2026.3 (build 263) or newer.
+
+### Building the plugin
+
+```bash
+./gradlew :intellij-plugin:buildPlugin
+# -> intellij-plugin/build/distributions/JServiceBusExplorer-IntelliJ-<version>.zip
+```
+
+The build uses a local IntelliJ installation as platform if one exists at `/opt/ideaIU` (path can be
+changed with `-PideaPath=/path/to/idea`), otherwise IntelliJ IDEA 2026.3 is downloaded.
+`./gradlew :intellij-plugin:verifyPlugin` runs the JetBrains Plugin Verifier against the same IDE.
+
+### Installing the plugin
+
+1. **Settings → Plugins → ⚙️ → Install Plugin from Disk…** and select the ZIP file.
+2. Open the **Service Bus** tool window and click **Connect…**.
+
+With remote development (JetBrains Gateway, Cloud Workstations), install the plugin on the **host**
+(the plugin settings offer a separate section for host plugins).
 
 ## Features
 
@@ -155,14 +200,20 @@ tokens for the namespace. For entity connections, `EntitySasCredential` therefor
 
 ## App icon
 
-The PNGs under `src/main/resources/com/github/hirtenfelder/jsbe/icons/` are generated by
+The PNGs under `desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons/` are generated by
 `tools/IconGenerator.java` (Java2D, no dependencies):
 
 ```bash
-java tools/IconGenerator.java src/main/resources/com/github/hirtenfelder/jsbe/icons
+java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons
 ```
 
 ## Structure
+
+| Module | Contents |
+|---|---|
+| `core` | Azure Service Bus access, data model and utilities – no UI |
+| `desktop` | Standalone JavaFX application including the fat JAR tasks |
+| `intellij-plugin` | IntelliJ plugin (tool window, dialogs, password safe integration) |
 
 | Package | Contents |
 |---|---|
@@ -170,13 +221,14 @@ java tools/IconGenerator.java src/main/resources/com/github/hirtenfelder/jsbe/ic
 | `com.github.hirtenfelder.jsbe.service` | `ServiceBusService` – wraps the Azure SDK (blocking) |
 | `com.github.hirtenfelder.jsbe.ui` | Main window, detail views, message browser |
 | `com.github.hirtenfelder.jsbe.ui.dialogs` | Input dialogs |
-| `com.github.hirtenfelder.jsbe.util` | Formatting, duration/property parsers, JSON formatter |
+| `com.github.hirtenfelder.jsbe.util` | Formatting, duration/property parsers, JSON formatter, error messages |
+| `com.github.hirtenfelder.jsbe.intellij` | IntelliJ plugin: tool window, explorer, message browser, connection store |
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
 
-The fat JARs bundle third-party libraries under their own licenses, among others the Azure SDK for Java
+The fat JARs and the plugin bundle third-party libraries under their own licenses, among others the Azure SDK for Java
 (MIT), Netty, Jackson and Reactor (Apache 2.0) and OpenJFX (GPL v2 with Classpath Exception). See
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the complete list. Both files are also included in
 the fat JARs under `META-INF/JServiceBusExplorer-LICENSE` and

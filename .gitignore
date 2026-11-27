@@ -31,3 +31,8 @@ bin/
 ### Gradle ###
 .gradle/
 build/
+
+.idea/
+
+### IntelliJ Platform Gradle Plugin ###
+.intellijPlatform/
