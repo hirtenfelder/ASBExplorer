@@ -1,7 +1,6 @@
 # JServiceBus Explorer
 
-Simple Azure Service Bus explorer in Java 25 / JavaFX, inspired by the
-[Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
+Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with Java 25 and JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
 ![JServiceBus Explorer](src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
 
