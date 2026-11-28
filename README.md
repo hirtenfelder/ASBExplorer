@@ -27,8 +27,16 @@ Current version **1.0.0**:
 ### Installation
 
 **macOS** – open the DMG and drag **JServiceBus Explorer** into the *Applications* folder. The app is not
-signed: on first launch, right-click the app → **Open** and confirm. Alternatively run
-`xattr -dr com.apple.quarantine "/Applications/JServiceBus Explorer.app"` once.
+signed and notarized by Apple, so macOS reports on first launch that it cannot check the app for malware.
+To open it anyway (macOS 15 Sequoia and newer):
+
+1. Start the app once and close the message with **Done**.
+2. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to
+   *“JServiceBus Explorer” was blocked*.
+3. Confirm with your password or Touch ID – from then on the app starts normally.
+
+Alternatively remove the download quarantine flag once in the terminal:
+`xattr -dr com.apple.quarantine "/Applications/JServiceBus Explorer.app"`
 
 **Windows** – run the MSI. It installs for the current user (no administrator rights needed) and creates a
 start menu entry and a desktop shortcut. If SmartScreen warns about an unknown publisher, choose
@@ -195,8 +203,9 @@ Notes:
   `sudo apt install ./JServiceBusExplorer-<version>-linux-x64.deb` or
   `sudo dnf install ./JServiceBusExplorer-<version>-linux-x64.rpm`. Building them requires `fakeroot`
   (DEB) and `rpmbuild` (RPM).
-- The installers are **not signed**. On macOS, open the app the first time via right-click → **Open**;
-  on Windows, SmartScreen may show a warning – choose **More info → Run anyway**.
+- The installers are **not signed**. On macOS, allow the app once via **System Settings → Privacy &
+  Security → Open Anyway** (see [Installation](#installation)); on Windows, SmartScreen may show a
+  warning – choose **More info → Run anyway**.
 
 ## IntelliJ plugin
 

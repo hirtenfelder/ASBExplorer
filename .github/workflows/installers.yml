@@ -61,16 +61,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: JDK 25 (inkl. jpackage)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
 
       - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
+        # Bewusst v5: Ab v6 ist das Caching proprietär und erfordert die Zustimmung zu den Gradle Terms of Use
+        uses: gradle/actions/setup-gradle@v5
 
       - name: WiX Toolset 5 (für MSI)
         if: runner.os == 'Windows'
@@ -98,7 +99,7 @@ jobs:
 
       - name: Als Artefakt speichern (manueller Lauf)
         if: github.event_name != 'release'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: installer-${{ matrix.type }}-${{ runner.arch }}
           path: desktop/build/jpackage/dist/*.${{ matrix.type }}
@@ -110,16 +111,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
 
       - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
+        # Bewusst v5: Ab v6 ist das Caching proprietär und erfordert die Zustimmung zu den Gradle Terms of Use
+        uses: gradle/actions/setup-gradle@v5
 
       # Ohne lokale IntelliJ-Installation lädt der Build die IntelliJ-Plattform 2026.3 (~1,5 GB) herunter;
       # setup-gradle speichert sie im Cache für spätere Läufe.
@@ -134,7 +136,7 @@ jobs:
 
       - name: Als Artefakt speichern (manueller Lauf)
         if: github.event_name != 'release'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: intellij-plugin
           path: intellij-plugin/build/distributions/*.zip
