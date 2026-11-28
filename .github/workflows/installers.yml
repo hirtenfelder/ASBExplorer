@@ -7,7 +7,8 @@
 #
 # Auslöser:
 #   - Veröffentlichen eines Releases auf GitHub -> Pakete werden an das Release angehängt
-#   - manuell über "Actions -> Release packages -> Run workflow" -> Pakete als Artefakte des Laufs (zum Testen)
+#   - Pull Request auf main (und jeder weitere Push darauf) -> Pakete als Artefakte des Laufs (zum Testen)
+#   - manuell über "Actions -> Release packages -> Run workflow" -> Pakete als Artefakte des Laufs
 #
 # Hinweis: jpackage verlangt für macOS eine Version >= 1.0.0 (erste Zahl nicht 0).
 
@@ -16,7 +17,14 @@ name: Release packages
 on:
   release:
     types: [published]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+
+# Bei einem neuen Push auf denselben Pull Request wird der veraltete Lauf abgebrochen
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write   # zum Anhängen der Pakete an das Release
@@ -95,6 +103,7 @@ jobs:
           name: installer-${{ matrix.type }}-${{ runner.arch }}
           path: desktop/build/jpackage/dist/*.${{ matrix.type }}
           if-no-files-found: error
+          retention-days: 14
 
   plugin:
     name: IntelliJ plugin – ZIP
@@ -130,3 +139,4 @@ jobs:
           name: intellij-plugin
           path: intellij-plugin/build/distributions/*.zip
           if-no-files-found: error
+          retention-days: 14
