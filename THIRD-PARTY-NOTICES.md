@@ -6,11 +6,14 @@ The executable fat JARs (`JServiceBusExplorer-<version>-<platform>.jar`) bundle 
 libraries listed below. Each library remains under its own license; the respective license texts are
 available at the linked locations and, where provided by the library, inside the JAR under `META-INF/`.
 
+The installers (DMG, MSI, DEB, RPM) contain the same libraries as the fat JARs plus a Java runtime, see
+[Java runtime](#java-runtime-installers-only).
+
 The IntelliJ plugin (`JServiceBusExplorer-IntelliJ-<version>.zip`) bundles the same libraries except
 OpenJFX and SLF4J Simple (it uses the SLF4J API 1.7.36 required by the Azure SDK); the IntelliJ Platform
 itself is provided by the IDE.
 
-This list reflects version 0.3.0. It is generated from the resolved runtime dependencies of the
+This list reflects version 1.0.0. It is generated from the resolved runtime dependencies of the
 `fatJar*` Gradle tasks.
 
 ## MIT License
@@ -66,3 +69,15 @@ OpenJFX is licensed under the GNU General Public License version 2 with the Clas
 Classpath Exception allows linking OpenJFX with independent code (such as JServiceBus Explorer) under
 terms of your choice. The bundled OpenJFX binaries are unmodified; the corresponding source code is
 available at https://github.com/openjdk/jfx.
+
+## Java runtime (installers only)
+
+| Component | Version | Project |
+|---|---|---|
+| OpenJDK runtime (Eclipse Temurin), created with `jpackage`/`jlink` | 25 | https://adoptium.net |
+
+License text: https://openjdk.org/legal/gplv2+ce.html
+
+The OpenJDK runtime is licensed under the GNU General Public License version 2 with the Classpath
+Exception. It is included unmodified (reduced to the required modules by `jlink`); the corresponding source
+code is available at https://github.com/adoptium/jdk25u.

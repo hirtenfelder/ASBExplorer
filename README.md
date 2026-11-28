@@ -1,6 +1,6 @@
 # JServiceBus Explorer
 
-Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with Java 25 and JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
+Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
 Also available as an **IntelliJ plugin** with a Service Bus tool window, so you can work with your queues and topics right inside the IDE – including remote development setups.
 
@@ -8,38 +8,51 @@ Also available as an **IntelliJ plugin** with a Service Bus tool window, so you 
 
 ## Download
 
-Ready-to-run JARs and the IntelliJ plugin are available under
-[Releases](https://github.com/hirtenfelder/JServiceBusExplorer/releases/latest).
+Installers and the IntelliJ plugin are available under
+[Releases](https://github.com/hirtenfelder/JServiceBusExplorer/releases/latest). The installers include
+their own Java runtime – **no Java installation is required**.
 
-Current version **0.3.0**:
+Current version **1.0.0**:
 
 | Platform | Download |
 |---|---|
-| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-0.3.0-mac-aarch64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-mac-aarch64.jar) |
-| macOS, Intel | [JServiceBusExplorer-0.3.0-mac-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-mac-x64.jar) |
-| Linux, x86-64 | [JServiceBusExplorer-0.3.0-linux-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-linux-x64.jar) |
-| Windows, x86-64 | [JServiceBusExplorer-0.3.0-win-x64.jar](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-0.3.0-win-x64.jar) |
-| IntelliJ plugin (IDE 2026.3+) | [JServiceBusExplorer-IntelliJ-0.3.0.zip](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F0.3.0/JServiceBusExplorer-IntelliJ-0.3.0.zip) |
+| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-1.0.0-mac-aarch64.dmg](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-mac-aarch64.dmg) |
+| Windows, x64 | [JServiceBusExplorer-1.0.0-win-x64.msi](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-win-x64.msi) |
+| Linux, x64 – Debian, Ubuntu, Mint, … | [JServiceBusExplorer-1.0.0-linux-x64.deb](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-x64.deb) |
+| Linux, x64 – Fedora, openSUSE, RHEL, … | [JServiceBusExplorer-1.0.0-linux-x64.rpm](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-x64.rpm) |
+| Linux, ARM64 – Debian, Ubuntu, Raspberry Pi OS, … | [JServiceBusExplorer-1.0.0-linux-aarch64.deb](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-aarch64.deb) |
+| Linux, ARM64 – Fedora, openSUSE, RHEL, … | [JServiceBusExplorer-1.0.0-linux-aarch64.rpm](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-aarch64.rpm) |
+| IntelliJ plugin (IDE 2026.3+) | [JServiceBusExplorer-IntelliJ-1.0.0.zip](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-IntelliJ-1.0.0.zip) |
 
-A Java 25 runtime is required (a JRE is sufficient), e.g. [Eclipse Temurin](https://adoptium.net/):
+### Installation
+
+**macOS** – open the DMG and drag **JServiceBus Explorer** into the *Applications* folder. The app is not
+signed: on first launch, right-click the app → **Open** and confirm. Alternatively run
+`xattr -dr com.apple.quarantine "/Applications/JServiceBus Explorer.app"` once.
+
+**Windows** – run the MSI. It installs for the current user (no administrator rights needed) and creates a
+start menu entry and a desktop shortcut. If SmartScreen warns about an unknown publisher, choose
+**More info → Run anyway**. Newer versions replace older ones automatically.
+
+**Linux** – install the package with your package manager; GTK 3 is installed automatically if missing:
 
 ```bash
-java -jar JServiceBusExplorer-0.3.0-mac-aarch64.jar
+sudo apt install ./JServiceBusExplorer-1.0.0-linux-x64.deb   # Debian, Ubuntu, …
+sudo dnf install ./JServiceBusExplorer-1.0.0-linux-x64.rpm   # Fedora, RHEL, …
 ```
 
-To find the right Mac JAR, run `uname -m` in a terminal: `arm64` → `mac-aarch64`, `x86_64` → `mac-x64`.
-More hints (e.g. if macOS blocks the JAR) under [Running a fat JAR](#running-a-fat-jar).
+The application is then available in the menu under *Development* (installed to `/opt/jservicebus-explorer`).
 
-The IntelliJ plugin is installed via **Settings → Plugins → ⚙️ → Install Plugin from Disk…**, see
+**IntelliJ plugin** – **Settings → Plugins → ⚙️ → Install Plugin from Disk…** and select the ZIP file, see
 [Installing the plugin](#installing-the-plugin).
 
 ## User interface
 
 JServiceBus Explorer comes in two variants that share the same core and offer the same features: a
-standalone desktop application (fat JAR, JavaFX) and an IntelliJ plugin. Both show the namespace as a tree
+standalone desktop application (JavaFX) and an IntelliJ plugin. Both show the namespace as a tree
 of queues, topics and subscriptions and the details of the selected entity next to it.
 
-### fat JAR
+### Desktop application
 
 After startup, the main window opens together with the connect dialog. Once connected, the tree on the
 left shows queues, topics and subscriptions (including a filter field); the right side shows the details
@@ -104,6 +117,7 @@ can be built on any system, e.g. the Mac JARs on Linux as well.
 | macOS, Apple Silicon (M1/M2/M3/M4) | `./gradlew fatJarMacAarch64` | `JServiceBusExplorer-<version>-mac-aarch64.jar` |
 | macOS, Intel | `./gradlew fatJarMacX64` | `JServiceBusExplorer-<version>-mac-x64.jar` |
 | Linux, x86-64 | `./gradlew fatJarLinux` | `JServiceBusExplorer-<version>-linux-x64.jar` |
+| Linux, ARM64 (e.g. Raspberry Pi) | `./gradlew fatJarLinuxAarch64` | `JServiceBusExplorer-<version>-linux-aarch64.jar` |
 | Windows, x86-64 | `./gradlew fatJarWin` | `JServiceBusExplorer-<version>-win-x64.jar` |
 
 Tasks can be combined, e.g. `./gradlew fatJarMacAarch64 fatJarMacX64 fatJarLinux`.
@@ -120,17 +134,17 @@ A Java 25 runtime (JRE or JDK) is sufficient, e.g. [Eclipse Temurin](https://ado
 or `x86_64` (Intel → `mac-x64`).
 
 ```bash
-java -jar JServiceBusExplorer-0.3.0-mac-aarch64.jar
+java -jar JServiceBusExplorer-1.0.0-mac-aarch64.jar
 ```
 
 If macOS blocks a downloaded JAR, run:
-`xattr -d com.apple.quarantine JServiceBusExplorer-0.3.0-mac-aarch64.jar`
+`xattr -d com.apple.quarantine JServiceBusExplorer-1.0.0-mac-aarch64.jar`
 
 **Linux** – requires a graphical desktop as well as GTK 3 and Pango (usually present on desktop
 distributions, otherwise e.g. `sudo apt install libgtk-3-0 libpango-1.0-0`):
 
 ```bash
-java -jar JServiceBusExplorer-0.3.0-linux-x64.jar
+java -jar JServiceBusExplorer-1.0.0-linux-x64.jar
 ```
 
 The warning `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` is normal for
@@ -140,6 +154,49 @@ fat JARs and can be ignored.
 
 The version number is defined in the root `build.gradle.kts` (`version = "…"`) and applies to all
 modules. It appears in the file names, in the About dialog and as the plugin version.
+
+## Installers (DMG, MSI, DEB, RPM)
+
+Native installers bundle their own Java runtime – users do not need to install Java. They are built with
+`jpackage`, which only builds for the operating system it runs on, so the installers are created by the
+GitHub Actions workflow [`installers.yml`](.github/workflows/installers.yml) on GitHub-hosted runners:
+
+| Installer | Runner | Output |
+|---|---|---|
+| macOS, Apple Silicon | `macos-15` | `JServiceBusExplorer-<version>-mac-aarch64.dmg` |
+| Windows, x64 | `windows-latest` (with WiX Toolset 5) | `JServiceBusExplorer-<version>-win-x64.msi` |
+| Linux, x64 – Debian, Ubuntu, … | `ubuntu-latest` | `JServiceBusExplorer-<version>-linux-x64.deb` |
+| Linux, x64 – Fedora, openSUSE, RHEL, … | `ubuntu-latest` | `JServiceBusExplorer-<version>-linux-x64.rpm` |
+| Linux, ARM64 – Debian, Ubuntu, Raspberry Pi OS, … | `ubuntu-24.04-arm` | `JServiceBusExplorer-<version>-linux-aarch64.deb` |
+| Linux, ARM64 – Fedora, openSUSE, RHEL, … | `ubuntu-24.04-arm` | `JServiceBusExplorer-<version>-linux-aarch64.rpm` |
+| IntelliJ plugin | `ubuntu-latest` | `JServiceBusExplorer-IntelliJ-<version>.zip` |
+
+- **Publishing a release** on GitHub runs the workflow and attaches all installers and the plugin to the
+  release – nothing has to be uploaded manually.
+- **Actions → Release packages → Run workflow** builds them manually; they are then available as artifacts of
+  the workflow run.
+
+Locally, the installer for the current operating system can be built with:
+
+```bash
+./gradlew :desktop:jpackage                            # DMG on macOS, MSI on Windows, DEB on Linux
+./gradlew :desktop:jpackage -PinstallerType=rpm        # RPM on Linux (requires rpmbuild)
+./gradlew :desktop:jpackage -PinstallerType=app-image  # application directory only, for testing
+# -> desktop/build/jpackage/dist/
+```
+
+Notes:
+
+- macOS installers require a version of at least `1.0.0` (jpackage does not allow `0` as first number).
+- The Windows installer installs per user (no administrator rights needed) and creates a start menu entry
+  and a desktop shortcut. Newer versions replace older ones automatically.
+- The Linux packages install the application to `/opt/jservicebus-explorer`, add a menu entry and
+  declare GTK 3 (required by JavaFX) as dependency. Install with e.g.
+  `sudo apt install ./JServiceBusExplorer-<version>-linux-x64.deb` or
+  `sudo dnf install ./JServiceBusExplorer-<version>-linux-x64.rpm`. Building them requires `fakeroot`
+  (DEB) and `rpmbuild` (RPM).
+- The installers are **not signed**. On macOS, open the app the first time via right-click → **Open**;
+  on Windows, SmartScreen may show a warning – choose **More info → Run anyway**.
 
 ## IntelliJ plugin
 
@@ -166,6 +223,7 @@ Differences to the desktop app:
 The build uses a local IntelliJ installation as platform if one exists at `/opt/ideaIU` (path can be
 changed with `-PideaPath=/path/to/idea`), otherwise IntelliJ IDEA 2026.3 is downloaded.
 `./gradlew :intellij-plugin:verifyPlugin` runs the JetBrains Plugin Verifier against the same IDE.
+For releases, the plugin is built automatically by the [release workflow](#installers-dmg-msi-deb-rpm).
 
 ### Installing the plugin
 
@@ -224,11 +282,12 @@ tokens for the namespace. For entity connections, `EntitySasCredential` therefor
 
 ## App icon
 
-The PNGs under `desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons/` are generated by
+The PNGs under `desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons/` and the installer icons
+`desktop/src/packaging/app.icns` (macOS) and `app.ico` (Windows) are generated by
 `tools/IconGenerator.java` (Java2D, no dependencies):
 
 ```bash
-java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons
+java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons desktop/src/packaging
 ```
 
 ## Structure

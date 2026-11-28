@@ -1,0 +1,132 @@
+# Baut alle Release-Pakete:
+#   - Installer mit eingebauter Java-Laufzeit
+#       macOS (Apple Silicon): DMG
+#       Windows (x64):         MSI
+#       Linux (x64, ARM64):    DEB (Debian, Ubuntu, …) und RPM (Fedora, openSUSE, RHEL, …)
+#   - IntelliJ-Plugin (ZIP)
+#
+# Auslöser:
+#   - Veröffentlichen eines Releases auf GitHub -> Pakete werden an das Release angehängt
+#   - manuell über "Actions -> Release packages -> Run workflow" -> Pakete als Artefakte des Laufs (zum Testen)
+#
+# Hinweis: jpackage verlangt für macOS eine Version >= 1.0.0 (erste Zahl nicht 0).
+
+name: Release packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # zum Anhängen der Pakete an das Release
+
+jobs:
+  installer:
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15        # Apple Silicon (arm64)
+            label: macOS (Apple Silicon) – DMG
+            type: dmg
+          - os: windows-latest
+            label: Windows (x64) – MSI
+            type: msi
+          - os: ubuntu-latest
+            label: Linux (x64) – DEB
+            type: deb
+          - os: ubuntu-latest
+            label: Linux (x64) – RPM
+            type: rpm
+          - os: ubuntu-24.04-arm  # ARM64, z.B. Raspberry Pi (für öffentliche Repositories kostenlos)
+            label: Linux (ARM64) – DEB
+            type: deb
+          - os: ubuntu-24.04-arm
+            label: Linux (ARM64) – RPM
+            type: rpm
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash   # auch unter Windows (Git Bash), damit ./gradlew überall gleich funktioniert
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 25 (inkl. jpackage)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: WiX Toolset 5 (für MSI)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          "$env:USERPROFILE\.dotnet\tools" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          & "$env:USERPROFILE\.dotnet\tools\wix.exe" extension add -g WixToolset.Util.wixext/5.0.2
+          & "$env:USERPROFILE\.dotnet\tools\wix.exe" extension add -g WixToolset.UI.wixext/5.0.2
+
+      - name: fakeroot und rpmbuild (für DEB/RPM)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot rpm
+
+      - name: Installer bauen
+        run: ./gradlew :desktop:jpackage -PinstallerType=${{ matrix.type }} -PwithoutPlugin --no-daemon
+
+      - name: An Release anhängen
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" desktop/build/jpackage/dist/*.${{ matrix.type }} --clobber
+
+      - name: Als Artefakt speichern (manueller Lauf)
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.type }}-${{ runner.arch }}
+          path: desktop/build/jpackage/dist/*.${{ matrix.type }}
+          if-no-files-found: error
+
+  plugin:
+    name: IntelliJ plugin – ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Ohne lokale IntelliJ-Installation lädt der Build die IntelliJ-Plattform 2026.3 (~1,5 GB) herunter;
+      # setup-gradle speichert sie im Cache für spätere Läufe.
+      - name: Plugin bauen
+        run: ./gradlew :intellij-plugin:buildPlugin --no-daemon
+
+      - name: An Release anhängen
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" intellij-plugin/build/distributions/*.zip --clobber
+
+      - name: Als Artefakt speichern (manueller Lauf)
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: intellij-plugin
+          path: intellij-plugin/build/distributions/*.zip
+          if-no-files-found: error
