@@ -50,7 +50,7 @@ queue or topic (`EntityPath=…`). For limited connection strings without the Ma
 specify the **entity type** and known **subscriptions**. **Remember connection** saves the connection
 for the next start.
 
-![Main window with connect dialog](jsbe.png)
+![Main window with connect dialog](jsbemac.png)
 
 ### IntelliJ Plugin
 
