@@ -8,8 +8,12 @@ this file records decisions, conventions and pitfalls that are not obvious from 
 module structure, build commands, workflow, release procedure, key decisions or open topics – update the
 corresponding section of this file (and `.claude/skills/release/SKILL.md` if the release procedure changes)
 in the same task, and mention it in the summary. Remove entries that are no longer true.
-Shared project knowledge belongs here, not in `CLAUDE.md` (that file only imports this one plus
-Claude-specific additions).
+Shared project knowledge belongs in `AGENTS.md` files, not in `CLAUDE.md` (those only import the
+`AGENTS.md` next to them plus Claude-specific additions).
+
+**Nested files:** module-specific knowledge lives in `core/AGENTS.md`, `desktop/AGENTS.md`,
+`intellij-plugin/AGENTS.md` and `.github/AGENTS.md` (each with a `CLAUDE.md` that imports it). This root
+file only contains what applies to several modules. Put new knowledge in the most specific file.
 
 ## Product
 
@@ -76,32 +80,8 @@ Languages: **UI and README in English**; code comments and Javadoc are currently
 
 ## Key technical decisions
 
-- **One fat JAR per platform**, because JavaFX ships native libraries per OS/architecture (mac and
-  mac-aarch64 collide in a single JAR). JavaFX variants are resolved via Gradle attributes (OS/arch), not
-  classifiers. `Launcher` does not extend `Application` so the app starts without a module path.
-- **Entity-scoped connection strings (`EntityPath`)**: the admin client rejects `EntityPath` and signs tokens
-  for the namespace → `EntitySasCredential` creates SAS tokens for `https://<host>/<entity>`.
-- **Keys without the Manage right**: listing returns 401 → `Snapshot.listingDenied`; entities are added
-  manually and stored with the connection. Properties/rules show hints instead of error dialogs.
-- **Plugin**: the Azure SDK uses `ServiceLoader` → background tasks set the plugin class loader as context
-  class loader (`Background.withPluginClassLoader`). Connection strings live in the IDE `PasswordSafe`.
-  Action `update()` runs on BGT (fields are `volatile`). Plugin icon: `META-INF/pluginIcon.svg` (40×40).
-- **Installers (`jpackage`)**: only build for the OS they run on. macOS requires a version ≥ 1.0.0 (first
-  number must not be 0). Windows: WiX 5 (`wix` + Util/UI extensions), per-user installation. Linux: GTK 3
-  declared as dependency (`libgtk-3-0 | libgtk-3-0t64` / `gtk3`), needs `fakeroot`/`rpmbuild`. Runtime =
-  default module set (~136 MB). Installers are **not signed** (macOS 15+: System Settings → “Open Anyway”).
-- **Icons**: `tools/IconGenerator.java` (Java2D) generates the PNGs (16–1024) and
-  `desktop/src/packaging/app.icns` / `app.ico`. The plugin SVGs (tool window, tree nodes) are hand-written.
-
-## GitHub Actions: `.github/workflows/installers.yml` (“Release packages”)
-
-- Jobs: DMG (`macos-15`), MSI (`windows-latest`), DEB/RPM (`ubuntu-latest`, `ubuntu-24.04-arm`), plugin ZIP.
-- Triggers: release published → packages attached to the release (`gh release upload`); `pull_request` to
-  `main` and `workflow_dispatch` → workflow artifacts (kept 14 days). “Run workflow” only appears once the
-  file is on `main`.
-- Action versions: checkout v7, setup-java v6, upload-artifact v7, **setup-gradle deliberately v5** (v6 requires
-  accepting proprietary Gradle Terms of Use – pending decision by the maintainer).
-- Do not use self-hosted runners (public repository).
+Key technical decisions (fat JARs, installers, `EntityPath`, class loader, …) are documented in the
+module files. CI (`.github/workflows/installers.yml`): see `.github/AGENTS.md`.
 
 ## Releases
 
@@ -121,10 +101,8 @@ Languages: **UI and README in English**; code comments and Javadoc are currently
 ## Maintainer environment (pitfalls)
 
 - Development happens in a **Google Cloud Workstation** (IntelliJ remote development, host IDE at
-  `/opt/ideaIU`): no display, no GTK/Pango, no sudo → the JavaFX UI cannot start there (a launcher test ending
-  with “Unable to open DISPLAY” counts as success). Loading native libraries via `LD_LIBRARY_PATH` is blocked.
-- The plugin module builds against the local IDE `/opt/ideaIU` if present (override with `-PideaPath`),
-  otherwise IntelliJ IDEA 2026.3 is downloaded.
+  `/opt/ideaIU`): no display, no GTK/Pango, no sudo → the JavaFX UI cannot start there (details:
+  `desktop/AGENTS.md`). Loading native libraries via `LD_LIBRARY_PATH` is blocked.
 - The desktop app is tested by the maintainer on macOS (Apple Silicon); the plugin in the workstation.
 
 ## Open topics / ideas
