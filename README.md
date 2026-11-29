@@ -1,42 +1,44 @@
-# JServiceBus Explorer
+# ASB Explorer
 
-Lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
+**The Azure Service Bus Explorer**
 
-Also available as an **IntelliJ plugin** with a Service Bus tool window, so you can work with your queues and topics right inside the IDE – including remote development setups.
+ASB Explorer is a lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
-![JServiceBus Explorer](desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons/app-128.png)
+Also available as an **IntelliJ plugin** with its own tool window, so you can work with your queues and topics right inside the IDE – including remote development setups.
+
+![ASB Explorer](desktop/src/main/resources/com/github/hirtenfelder/asbexplorer/icons/app-128.png)
 
 ## Download
 
 Installers and the IntelliJ plugin are available under
-[Releases](https://github.com/hirtenfelder/JServiceBusExplorer/releases/latest). The installers include
+[Releases](https://github.com/hirtenfelder/ASBExplorer/releases/latest). The installers include
 their own Java runtime – **no Java installation is required**.
 
 Current version **1.0.0**:
 
 | Platform | Download |
 |---|---|
-| macOS, Apple Silicon (M1/M2/M3/M4) | [JServiceBusExplorer-1.0.0-mac-aarch64.dmg](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-mac-aarch64.dmg) |
-| Windows, x64 | [JServiceBusExplorer-1.0.0-win-x64.msi](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-win-x64.msi) |
-| Linux, x64 – Debian, Ubuntu, Mint, … | [JServiceBusExplorer-1.0.0-linux-x64.deb](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-x64.deb) |
-| Linux, x64 – Fedora, openSUSE, RHEL, … | [JServiceBusExplorer-1.0.0-linux-x64.rpm](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-x64.rpm) |
-| Linux, ARM64 – Debian, Ubuntu, Raspberry Pi OS, … | [JServiceBusExplorer-1.0.0-linux-aarch64.deb](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-aarch64.deb) |
-| Linux, ARM64 – Fedora, openSUSE, RHEL, … | [JServiceBusExplorer-1.0.0-linux-aarch64.rpm](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-1.0.0-linux-aarch64.rpm) |
-| IntelliJ plugin (IDE 2026.3+) | [JServiceBusExplorer-IntelliJ-1.0.0.zip](https://github.com/hirtenfelder/JServiceBusExplorer/releases/download/release%2F1.0.0/JServiceBusExplorer-IntelliJ-1.0.0.zip) |
+| macOS, Apple Silicon (M1/M2/M3/M4) | [ASBExplorer-1.0.0-mac-aarch64.dmg](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-mac-aarch64.dmg) |
+| Windows, x64 | [ASBExplorer-1.0.0-win-x64.msi](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-win-x64.msi) |
+| Linux, x64 – Debian, Ubuntu, Mint, … | [ASBExplorer-1.0.0-linux-x64.deb](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-linux-x64.deb) |
+| Linux, x64 – Fedora, openSUSE, RHEL, … | [ASBExplorer-1.0.0-linux-x64.rpm](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-linux-x64.rpm) |
+| Linux, ARM64 – Debian, Ubuntu, Raspberry Pi OS, … | [ASBExplorer-1.0.0-linux-aarch64.deb](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-linux-aarch64.deb) |
+| Linux, ARM64 – Fedora, openSUSE, RHEL, … | [ASBExplorer-1.0.0-linux-aarch64.rpm](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-linux-aarch64.rpm) |
+| IntelliJ plugin (IDE 2026.3+) | [ASBExplorer-IntelliJ-1.0.0.zip](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-IntelliJ-1.0.0.zip) |
 
 ### Installation
 
-**macOS** – open the DMG and drag **JServiceBus Explorer** into the *Applications* folder. The app is not
+**macOS** – open the DMG and drag **ASB Explorer** into the *Applications* folder. The app is not
 signed and notarized by Apple, so macOS reports on first launch that it cannot check the app for malware.
 To open it anyway (macOS 15 Sequoia and newer):
 
 1. Start the app once and close the message with **Done**.
 2. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to
-   *“JServiceBus Explorer” was blocked*.
+   *“ASB Explorer” was blocked*.
 3. Confirm with your password or Touch ID – from then on the app starts normally.
 
 Alternatively remove the download quarantine flag once in the terminal:
-`xattr -dr com.apple.quarantine "/Applications/JServiceBus Explorer.app"`
+`xattr -dr com.apple.quarantine "/Applications/ASB Explorer.app"`
 
 **Windows** – run the MSI. It installs for the current user (no administrator rights needed) and creates a
 start menu entry and a desktop shortcut. If SmartScreen warns about an unknown publisher, choose
@@ -45,18 +47,18 @@ start menu entry and a desktop shortcut. If SmartScreen warns about an unknown p
 **Linux** – install the package with your package manager; GTK 3 is installed automatically if missing:
 
 ```bash
-sudo apt install ./JServiceBusExplorer-1.0.0-linux-x64.deb   # Debian, Ubuntu, …
-sudo dnf install ./JServiceBusExplorer-1.0.0-linux-x64.rpm   # Fedora, RHEL, …
+sudo apt install ./ASBExplorer-1.0.0-linux-x64.deb   # Debian, Ubuntu, …
+sudo dnf install ./ASBExplorer-1.0.0-linux-x64.rpm   # Fedora, RHEL, …
 ```
 
-The application is then available in the menu under *Development* (installed to `/opt/jservicebus-explorer`).
+The application is then available in the menu under *Development* (installed to `/opt/asbexplorer`).
 
 **IntelliJ plugin** – **Settings → Plugins → ⚙️ → Install Plugin from Disk…** and select the ZIP file, see
 [Installing the plugin](#installing-the-plugin).
 
 ## User interface
 
-JServiceBus Explorer comes in two variants that share the same core and offer the same features: a
+ASB Explorer comes in two variants that share the same core and offer the same features: a
 standalone desktop application (JavaFX) and an IntelliJ plugin. Both show the namespace as a tree
 of queues, topics and subscriptions and the details of the selected entity next to it.
 
@@ -75,7 +77,7 @@ for the next start.
 
 ### IntelliJ Plugin
 
-The plugin adds a **Service Bus** tool window to the right side of the IDE. The toolbar at the top
+The plugin adds an **ASB Explorer** tool window to the right side of the IDE. The toolbar at the top
 connects and disconnects, refreshes the tree and creates new queues and topics. **Connect…** opens a list
 of saved connections plus **New Connection…**; saved connection strings are kept encrypted in the IDE
 password safe, so you only enter them once.
@@ -122,16 +124,16 @@ can be built on any system, e.g. the Mac JARs on Linux as well.
 
 | Platform | Gradle task | Output in `build/libs/` |
 |---|---|---|
-| macOS, Apple Silicon (M1/M2/M3/M4) | `./gradlew fatJarMacAarch64` | `JServiceBusExplorer-<version>-mac-aarch64.jar` |
-| macOS, Intel | `./gradlew fatJarMacX64` | `JServiceBusExplorer-<version>-mac-x64.jar` |
-| Linux, x86-64 | `./gradlew fatJarLinux` | `JServiceBusExplorer-<version>-linux-x64.jar` |
-| Linux, ARM64 (e.g. Raspberry Pi) | `./gradlew fatJarLinuxAarch64` | `JServiceBusExplorer-<version>-linux-aarch64.jar` |
-| Windows, x86-64 | `./gradlew fatJarWin` | `JServiceBusExplorer-<version>-win-x64.jar` |
+| macOS, Apple Silicon (M1/M2/M3/M4) | `./gradlew fatJarMacAarch64` | `ASBExplorer-<version>-mac-aarch64.jar` |
+| macOS, Intel | `./gradlew fatJarMacX64` | `ASBExplorer-<version>-mac-x64.jar` |
+| Linux, x86-64 | `./gradlew fatJarLinux` | `ASBExplorer-<version>-linux-x64.jar` |
+| Linux, ARM64 (e.g. Raspberry Pi) | `./gradlew fatJarLinuxAarch64` | `ASBExplorer-<version>-linux-aarch64.jar` |
+| Windows, x86-64 | `./gradlew fatJarWin` | `ASBExplorer-<version>-win-x64.jar` |
 
 Tasks can be combined, e.g. `./gradlew fatJarMacAarch64 fatJarMacX64 fatJarLinux`.
 In IntelliJ, the tasks are listed in the Gradle tool window under **Tasks → distribution**.
 
-> A plain `./gradlew build` only produces the slim `JServiceBusExplorer-<version>.jar` without
+> A plain `./gradlew build` only produces the slim `ASBExplorer-<version>.jar` without
 > dependencies and without a main class – it is **not** directly executable.
 
 ### Running a fat JAR
@@ -142,17 +144,17 @@ A Java 25 runtime (JRE or JDK) is sufficient, e.g. [Eclipse Temurin](https://ado
 or `x86_64` (Intel → `mac-x64`).
 
 ```bash
-java -jar JServiceBusExplorer-1.0.0-mac-aarch64.jar
+java -jar ASBExplorer-1.0.0-mac-aarch64.jar
 ```
 
 If macOS blocks a downloaded JAR, run:
-`xattr -d com.apple.quarantine JServiceBusExplorer-1.0.0-mac-aarch64.jar`
+`xattr -d com.apple.quarantine ASBExplorer-1.0.0-mac-aarch64.jar`
 
 **Linux** – requires a graphical desktop as well as GTK 3 and Pango (usually present on desktop
 distributions, otherwise e.g. `sudo apt install libgtk-3-0 libpango-1.0-0`):
 
 ```bash
-java -jar JServiceBusExplorer-1.0.0-linux-x64.jar
+java -jar ASBExplorer-1.0.0-linux-x64.jar
 ```
 
 The warning `Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` is normal for
@@ -171,13 +173,13 @@ GitHub Actions workflow [`installers.yml`](.github/workflows/installers.yml) on 
 
 | Installer | Runner | Output |
 |---|---|---|
-| macOS, Apple Silicon | `macos-15` | `JServiceBusExplorer-<version>-mac-aarch64.dmg` |
-| Windows, x64 | `windows-latest` (with WiX Toolset 5) | `JServiceBusExplorer-<version>-win-x64.msi` |
-| Linux, x64 – Debian, Ubuntu, … | `ubuntu-latest` | `JServiceBusExplorer-<version>-linux-x64.deb` |
-| Linux, x64 – Fedora, openSUSE, RHEL, … | `ubuntu-latest` | `JServiceBusExplorer-<version>-linux-x64.rpm` |
-| Linux, ARM64 – Debian, Ubuntu, Raspberry Pi OS, … | `ubuntu-24.04-arm` | `JServiceBusExplorer-<version>-linux-aarch64.deb` |
-| Linux, ARM64 – Fedora, openSUSE, RHEL, … | `ubuntu-24.04-arm` | `JServiceBusExplorer-<version>-linux-aarch64.rpm` |
-| IntelliJ plugin | `ubuntu-latest` | `JServiceBusExplorer-IntelliJ-<version>.zip` |
+| macOS, Apple Silicon | `macos-15` | `ASBExplorer-<version>-mac-aarch64.dmg` |
+| Windows, x64 | `windows-latest` (with WiX Toolset 5) | `ASBExplorer-<version>-win-x64.msi` |
+| Linux, x64 – Debian, Ubuntu, … | `ubuntu-latest` | `ASBExplorer-<version>-linux-x64.deb` |
+| Linux, x64 – Fedora, openSUSE, RHEL, … | `ubuntu-latest` | `ASBExplorer-<version>-linux-x64.rpm` |
+| Linux, ARM64 – Debian, Ubuntu, Raspberry Pi OS, … | `ubuntu-24.04-arm` | `ASBExplorer-<version>-linux-aarch64.deb` |
+| Linux, ARM64 – Fedora, openSUSE, RHEL, … | `ubuntu-24.04-arm` | `ASBExplorer-<version>-linux-aarch64.rpm` |
+| IntelliJ plugin | `ubuntu-latest` | `ASBExplorer-IntelliJ-<version>.zip` |
 
 - **Publishing a release** on GitHub runs the workflow and attaches all installers and the plugin to the
   release – nothing has to be uploaded manually.
@@ -198,10 +200,10 @@ Notes:
 - macOS installers require a version of at least `1.0.0` (jpackage does not allow `0` as first number).
 - The Windows installer installs per user (no administrator rights needed) and creates a start menu entry
   and a desktop shortcut. Newer versions replace older ones automatically.
-- The Linux packages install the application to `/opt/jservicebus-explorer`, add a menu entry and
+- The Linux packages install the application to `/opt/asbexplorer`, add a menu entry and
   declare GTK 3 (required by JavaFX) as dependency. Install with e.g.
-  `sudo apt install ./JServiceBusExplorer-<version>-linux-x64.deb` or
-  `sudo dnf install ./JServiceBusExplorer-<version>-linux-x64.rpm`. Building them requires `fakeroot`
+  `sudo apt install ./ASBExplorer-<version>-linux-x64.deb` or
+  `sudo dnf install ./ASBExplorer-<version>-linux-x64.rpm`. Building them requires `fakeroot`
   (DEB) and `rpmbuild` (RPM).
 - The installers are **not signed**. On macOS, allow the app once via **System Settings → Privacy &
   Security → Open Anyway** (see [Installation](#installation)); on Windows, SmartScreen may show a
@@ -209,7 +211,7 @@ Notes:
 
 ## IntelliJ plugin
 
-The same functionality is available as an IntelliJ plugin with a **Service Bus** tool window (right side
+The same functionality is available as an IntelliJ plugin with an **ASB Explorer** tool window (right side
 of the IDE). It runs inside the IDE – including remote development setups such as Cloud Workstations,
 where the desktop app cannot open a window.
 
@@ -226,7 +228,7 @@ Differences to the desktop app:
 
 ```bash
 ./gradlew :intellij-plugin:buildPlugin
-# -> intellij-plugin/build/distributions/JServiceBusExplorer-IntelliJ-<version>.zip
+# -> intellij-plugin/build/distributions/ASBExplorer-IntelliJ-<version>.zip
 ```
 
 The build uses a local IntelliJ installation as platform if one exists at `/opt/ideaIU` (path can be
@@ -237,7 +239,7 @@ For releases, the plugin is built automatically by the [release workflow](#insta
 ### Installing the plugin
 
 1. **Settings → Plugins → ⚙️ → Install Plugin from Disk…** and select the ZIP file.
-2. Open the **Service Bus** tool window and click **Connect…**.
+2. Open the **ASB Explorer** tool window and click **Connect…**.
 
 With remote development (JetBrains Gateway, Cloud Workstations), install the plugin on the **host**
 (the plugin settings offer a separate section for host plugins).
@@ -291,12 +293,12 @@ tokens for the namespace. For entity connections, `EntitySasCredential` therefor
 
 ## App icon
 
-The PNGs under `desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons/` and the installer icons
+The PNGs under `desktop/src/main/resources/com/github/hirtenfelder/asbexplorer/icons/` and the installer icons
 `desktop/src/packaging/app.icns` (macOS) and `app.ico` (Windows) are generated by
 `tools/IconGenerator.java` (Java2D, no dependencies):
 
 ```bash
-java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons desktop/src/packaging
+java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/asbexplorer/icons desktop/src/packaging
 ```
 
 ## Structure
@@ -309,12 +311,12 @@ java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder
 
 | Package | Contents |
 |---|---|
-| `com.github.hirtenfelder.jsbe.model` | Data classes (EntityRef, MessageInfo, SendRequest, ConnectionInfo …) |
-| `com.github.hirtenfelder.jsbe.service` | `ServiceBusService` – wraps the Azure SDK (blocking) |
-| `com.github.hirtenfelder.jsbe.ui` | Main window, detail views, message browser |
-| `com.github.hirtenfelder.jsbe.ui.dialogs` | Input dialogs |
-| `com.github.hirtenfelder.jsbe.util` | Formatting, duration/property parsers, JSON formatter, error messages |
-| `com.github.hirtenfelder.jsbe.intellij` | IntelliJ plugin: tool window, explorer, message browser, connection store |
+| `com.github.hirtenfelder.asbexplorer.model` | Data classes (EntityRef, MessageInfo, SendRequest, ConnectionInfo …) |
+| `com.github.hirtenfelder.asbexplorer.service` | `ServiceBusService` – wraps the Azure SDK (blocking) |
+| `com.github.hirtenfelder.asbexplorer.ui` | Main window, detail views, message browser |
+| `com.github.hirtenfelder.asbexplorer.ui.dialogs` | Input dialogs |
+| `com.github.hirtenfelder.asbexplorer.util` | Formatting, duration/property parsers, JSON formatter, error messages |
+| `com.github.hirtenfelder.asbexplorer.intellij` | IntelliJ plugin: tool window, explorer, message browser, connection store |
 
 ## License
 
@@ -323,5 +325,5 @@ This project is licensed under the [MIT License](LICENSE).
 The fat JARs and the plugin bundle third-party libraries under their own licenses, among others the Azure SDK for Java
 (MIT), Netty, Jackson and Reactor (Apache 2.0) and OpenJFX (GPL v2 with Classpath Exception). See
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the complete list. Both files are also included in
-the fat JARs under `META-INF/JServiceBusExplorer-LICENSE` and
-`META-INF/JServiceBusExplorer-THIRD-PARTY-NOTICES.md`.
+the fat JARs under `META-INF/ASBExplorer-LICENSE` and
+`META-INF/ASBExplorer-THIRD-PARTY-NOTICES.md`.

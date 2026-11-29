@@ -1,10 +1,11 @@
 <idea-plugin>
+    <!-- ID stammt aus der Zeit vor der Umbenennung in ASBExplorer; bleibt gleich, damit die IDE Updates erkennt -->
     <id>com.github.hirtenfelder.jsbe</id>
-    <name>JServiceBus Explorer</name>
-    <vendor url="https://github.com/hirtenfelder/JServiceBusExplorer">Raphael Hirtenfelder</vendor>
+    <name>ASB Explorer</name>
+    <vendor url="https://github.com/hirtenfelder/ASBExplorer">Raphael Hirtenfelder</vendor>
 
     <description><![CDATA[
-    Explorer for <b>Azure Service Bus</b> inside the IDE.
+    <b>The Azure Service Bus Explorer</b> – right inside your IDE.
     <ul>
       <li>Browse queues, topics and subscriptions with message counts</li>
       <li>Peek, receive, delete and purge messages, resubmit dead-lettered messages</li>
@@ -13,13 +14,15 @@
       <li>Namespace or entity-scoped connection strings, also keys without the Manage right</li>
       <li>Connection strings are stored in the IDE password safe</li>
     </ul>
+    <p>Source code, documentation, releases and issues:
+    <a href="https://github.com/hirtenfelder/ASBExplorer">github.com/hirtenfelder/ASBExplorer</a></p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow id="Service Bus" anchor="right" icon="/icons/toolWindow.svg"
-                    factoryClass="com.github.hirtenfelder.jsbe.intellij.ExplorerToolWindowFactory"/>
-        <notificationGroup id="JServiceBus Explorer" displayType="BALLOON"/>
+        <toolWindow id="ASB Explorer" anchor="right" icon="/icons/toolWindow.svg"
+                    factoryClass="com.github.hirtenfelder.asbexplorer.intellij.ExplorerToolWindowFactory"/>
+        <notificationGroup id="ASB Explorer" displayType="BALLOON"/>
     </extensions>
 </idea-plugin>

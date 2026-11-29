@@ -1,15 +1,15 @@
 # Third-Party Notices
 
-JServiceBus Explorer is licensed under the [MIT License](LICENSE).
+ASB Explorer is licensed under the [MIT License](LICENSE).
 
-The executable fat JARs (`JServiceBusExplorer-<version>-<platform>.jar`) bundle the third-party
+The executable fat JARs (`ASBExplorer-<version>-<platform>.jar`) bundle the third-party
 libraries listed below. Each library remains under its own license; the respective license texts are
 available at the linked locations and, where provided by the library, inside the JAR under `META-INF/`.
 
 The installers (DMG, MSI, DEB, RPM) contain the same libraries as the fat JARs plus a Java runtime, see
 [Java runtime](#java-runtime-installers-only).
 
-The IntelliJ plugin (`JServiceBusExplorer-IntelliJ-<version>.zip`) bundles the same libraries except
+The IntelliJ plugin (`ASBExplorer-IntelliJ-<version>.zip`) bundles the same libraries except
 OpenJFX and SLF4J Simple (it uses the SLF4J API 1.7.36 required by the Azure SDK); the IntelliJ Platform
 itself is provided by the IDE.
 
@@ -66,7 +66,7 @@ ISC licenses. See the Netty tcnative project and the license files inside its JA
 License text: https://openjdk.org/legal/gplv2+ce.html
 
 OpenJFX is licensed under the GNU General Public License version 2 with the Classpath Exception. The
-Classpath Exception allows linking OpenJFX with independent code (such as JServiceBus Explorer) under
+Classpath Exception allows linking OpenJFX with independent code (such as ASB Explorer) under
 terms of your choice. The bundled OpenJFX binaries are unmodified; the corresponding source code is
 available at https://github.com/openjdk/jfx.
 

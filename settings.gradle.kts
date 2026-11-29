@@ -1,4 +1,4 @@
-rootProject.name = "JServiceBusExplorer"
+rootProject.name = "ASBExplorer"
 
 include("core", "desktop")
 

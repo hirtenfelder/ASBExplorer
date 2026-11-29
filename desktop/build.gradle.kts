@@ -6,9 +6,9 @@ plugins {
     id("com.gradleup.shadow")
 }
 
-// Dateinamen der JARs wie bisher: JServiceBusExplorer-<version>[-<plattform>].jar
+// Dateinamen der JARs: ASBExplorer-<version>[-<plattform>].jar
 base {
-    archivesName = "JServiceBusExplorer"
+    archivesName = "ASBExplorer"
 }
 
 val javafxVersion = "27.0.1"
@@ -24,7 +24,7 @@ dependencies {
 }
 
 application {
-    mainClass = "com.github.hirtenfelder.jsbe.Launcher"
+    mainClass = "com.github.hirtenfelder.asbexplorer.Launcher"
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -74,15 +74,15 @@ val fatJarTasks = fatJarPlatforms.map { (name, platform) ->
         from(rootProject.rootDir) {
             include("LICENSE", "THIRD-PARTY-NOTICES.md")
             into("META-INF")
-            rename { "JServiceBusExplorer-$it" }
+            rename { "ASBExplorer-$it" }
         }
         configurations = listOf(fatJarBase, fx)
         mergeServiceFiles()
         exclude("module-info.class", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
         manifest {
             attributes(
-                "Main-Class" to "com.github.hirtenfelder.jsbe.Launcher",
-                "Implementation-Title" to "JServiceBus Explorer",
+                "Main-Class" to "com.github.hirtenfelder.asbexplorer.Launcher",
+                "Implementation-Title" to "ASB Explorer – The Azure Service Bus Explorer",
                 "Implementation-Version" to project.version,
                 "Enable-Native-Access" to "ALL-UNNAMED",
             )
@@ -162,14 +162,14 @@ tasks.register<Exec>("jpackage") {
     argumentProviders.add(CommandLineArgumentProvider {
         val args = mutableListOf(
             "--type", installerType,
-            "--name", "JServiceBus Explorer",
+            "--name", "ASB Explorer",
             "--app-version", appVersion,
             "--vendor", "Raphael Hirtenfelder",
-            "--description", "Explorer for Azure Service Bus",
+            "--description", "The Azure Service Bus Explorer",
             "--copyright", "Copyright (c) 2026 Raphael Hirtenfelder",
             "--input", jpackageInput.get().asFile.path,
             "--main-jar", jarName.get(),
-            "--main-class", "com.github.hirtenfelder.jsbe.Launcher",
+            "--main-class", "com.github.hirtenfelder.asbexplorer.Launcher",
             "--java-options", "--enable-native-access=ALL-UNNAMED",
             "--dest", jpackageDest.get().asFile.path,
         )
@@ -177,15 +177,15 @@ tasks.register<Exec>("jpackage") {
         when {
             mac -> args += listOf(
                 "--icon", packagingDir.file("app.icns").asFile.path,
-                "--mac-package-identifier", "com.github.hirtenfelder.jsbe",
-                "--mac-package-name", "JServiceBus", // Menüleiste, max. 16 Zeichen
+                "--mac-package-identifier", "com.github.hirtenfelder.jsbe", // Bundle-ID von vor der Umbenennung - nicht ändern
+                "--mac-package-name", "ASB Explorer", // Menüleiste, max. 16 Zeichen
             )
             windows -> {
                 args += listOf("--icon", packagingDir.file("app.ico").asFile.path)
                 if (installer) {
                     args += listOf(
                         "--win-menu",
-                        "--win-menu-group", "JServiceBus Explorer",
+                        "--win-menu-group", "ASB Explorer",
                         "--win-shortcut",
                         "--win-dir-chooser",
                         "--win-per-user-install", // Installation ohne Administratorrechte
@@ -196,10 +196,10 @@ tasks.register<Exec>("jpackage") {
                 }
             }
             else -> {
-                args += listOf("--icon", file("src/main/resources/com/github/hirtenfelder/jsbe/icons/app-256.png").path)
+                args += listOf("--icon", file("src/main/resources/com/github/hirtenfelder/asbexplorer/icons/app-256.png").path)
                 if (installer) {
                     args += listOf(
-                        "--linux-package-name", "jservicebus-explorer",
+                        "--linux-package-name", "asbexplorer",
                         "--linux-shortcut",
                         "--linux-menu-group", "Development",
                         "--linux-app-category", "devel",
@@ -217,10 +217,10 @@ tasks.register<Exec>("jpackage") {
     })
 
     doLast {
-        // Einheitliche Dateinamen wie bei den Fat-JARs, z.B. JServiceBusExplorer-1.0.0-mac-aarch64.dmg
+        // Einheitliche Dateinamen wie bei den Fat-JARs, z.B. ASBExplorer-1.0.0-mac-aarch64.dmg
         jpackageDest.get().asFile.listFiles { f -> f.isFile && f.extension in setOf("dmg", "pkg", "msi", "exe", "deb", "rpm") }
             ?.forEach { f ->
-                val target = File(f.parentFile, "JServiceBusExplorer-${project.version}-$hostClassifier.${f.extension}")
+                val target = File(f.parentFile, "ASBExplorer-${project.version}-$hostClassifier.${f.extension}")
                 f.renameTo(target)
                 logger.lifecycle("Installer: ${target.path}")
             }

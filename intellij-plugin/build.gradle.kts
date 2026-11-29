@@ -48,7 +48,7 @@ intellijPlatform {
 }
 
 tasks.buildPlugin {
-    archiveBaseName = "JServiceBusExplorer-IntelliJ"
+    archiveBaseName = "ASBExplorer-IntelliJ"
 }
 
 // Lizenz und Third-Party-Notices ins Plugin-JAR (wie bei den Fat-JARs)
@@ -56,6 +56,6 @@ tasks.processResources {
     from(rootProject.rootDir) {
         include("LICENSE", "THIRD-PARTY-NOTICES.md")
         into("META-INF")
-        rename { "JServiceBusExplorer-$it" }
+        rename { "ASBExplorer-$it" }
     }
 }

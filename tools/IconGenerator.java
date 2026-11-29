@@ -26,7 +26,7 @@ import java.nio.ByteOrder;
  * optional als {@code app.icns} (macOS) und {@code app.ico} (Windows) für die Installer.
  * <p>
  * Aufruf (aus dem Projektverzeichnis):
- * <pre>java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons desktop/src/packaging</pre>
+ * <pre>java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/asbexplorer/icons desktop/src/packaging</pre>
  * Gezeichnet wird in einem 1024er-Koordinatensystem, das auf die Zielgröße skaliert wird.
  */
 public class IconGenerator {
