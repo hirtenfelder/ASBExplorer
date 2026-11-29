@@ -36,6 +36,6 @@ them to the release.
 
 ## Notes
 
-- Naming rules and IDs that must never change: see `CLAUDE.md` (sections “Naming rules” and
+- Naming rules and IDs that must never change: see `AGENTS.md` (sections “Naming rules” and
   “IDs that must NEVER change”).
 - Fat JARs are no longer linked in the README; they are only an intermediate build step.
