@@ -13,14 +13,20 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
 /**
- * Erzeugt das App-Icon (Nachrichten-Warteschlange auf einem "Bus" plus Lupe) als PNG in mehreren Größen.
+ * Erzeugt das App-Icon (Nachrichten-Warteschlange auf einem "Bus" plus Lupe) als PNG in mehreren Größen und
+ * optional als {@code app.icns} (macOS) und {@code app.ico} (Windows) für die Installer.
  * <p>
  * Aufruf (aus dem Projektverzeichnis):
- * <pre>java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/jsbe/icons</pre>
+ * <pre>java tools/IconGenerator.java desktop/src/main/resources/com/github/hirtenfelder/asbexplorer/icons desktop/src/packaging</pre>
  * Gezeichnet wird in einem 1024er-Koordinatensystem, das auf die Zielgröße skaliert wird.
  */
 public class IconGenerator {
@@ -42,6 +48,68 @@ public class IconGenerator {
             ImageIO.write(render(size), "png", file);
             System.out.println("geschrieben: " + file);
         }
+        if (args.length > 1) {
+            File packaging = new File(args[1]);
+            if (!packaging.isDirectory() && !packaging.mkdirs()) {
+                throw new IOException("Verzeichnis kann nicht angelegt werden: " + packaging);
+            }
+            writeIcns(new File(packaging, "app.icns"));
+            writeIco(new File(packaging, "app.ico"));
+        }
+    }
+
+    private static byte[] png(int size) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(render(size), "png", out);
+        return out.toByteArray();
+    }
+
+    /** Apple Icon Image (.icns) mit PNG-Einträgen (unterstützt ab macOS 10.7). */
+    static void writeIcns(File file) throws IOException {
+        // Typ -> Pixelgröße; ic11..ic14 sind die Retina-Varianten (@2x)
+        String[] types = {"icp4", "icp5", "ic11", "ic12", "ic07", "ic13", "ic08", "ic14", "ic09", "ic10"};
+        int[] sizes = {16, 32, 32, 64, 128, 256, 256, 512, 512, 1024};
+        ByteArrayOutputStream body = new ByteArrayOutputStream();
+        DataOutputStream entries = new DataOutputStream(body);
+        for (int i = 0; i < types.length; i++) {
+            byte[] data = png(sizes[i]);
+            entries.writeBytes(types[i]);
+            entries.writeInt(8 + data.length);
+            entries.write(data);
+        }
+        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(file))) {
+            out.writeBytes("icns");
+            out.writeInt(8 + body.size());
+            body.writeTo(out);
+        }
+        System.out.println("geschrieben: " + file);
+    }
+
+    /** Windows-Icon (.ico) mit PNG-Einträgen (unterstützt ab Windows Vista). */
+    static void writeIco(File file) throws IOException {
+        int[] sizes = {16, 24, 32, 48, 64, 128, 256};
+        byte[][] images = new byte[sizes.length][];
+        for (int i = 0; i < sizes.length; i++) {
+            images[i] = png(sizes[i]);
+        }
+        int offset = 6 + 16 * sizes.length;
+        ByteBuffer header = ByteBuffer.allocate(offset).order(ByteOrder.LITTLE_ENDIAN);
+        header.putShort((short) 0).putShort((short) 1).putShort((short) sizes.length);
+        for (int i = 0; i < sizes.length; i++) {
+            header.put((byte) (sizes[i] >= 256 ? 0 : sizes[i]));   // Breite (0 = 256)
+            header.put((byte) (sizes[i] >= 256 ? 0 : sizes[i]));   // Höhe
+            header.put((byte) 0).put((byte) 0);                     // Palette, reserviert
+            header.putShort((short) 1).putShort((short) 32);        // Farbebenen, Bit pro Pixel
+            header.putInt(images[i].length).putInt(offset);
+            offset += images[i].length;
+        }
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            out.write(header.array());
+            for (byte[] image : images) {
+                out.write(image);
+            }
+        }
+        System.out.println("geschrieben: " + file);
     }
 
     static BufferedImage render(int size) {
