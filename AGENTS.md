@@ -87,6 +87,8 @@ module files. CI (`.github/workflows/installers.yml`): see `.github/AGENTS.md`.
 
 - Tags are named **`release/X.Y.Z`** → README download links: `…/releases/download/release%2FX.Y.Z/<file>`.
 - The README download section links to the **installers and the plugin**, not to the fat JARs.
+- The plugin is published on the JetBrains Marketplace: `https://plugins.jetbrains.com/plugin/36538-asb-explorer`
+  (linked in the README; the link has no version and does not change with a release).
 - Procedure: see `.claude/skills/release/SKILL.md` (Claude Code skill `release`; plain Markdown, other
   agents can follow it too).
 

@@ -4,7 +4,8 @@
 
 ASB Explorer is a lightweight, cross-platform Azure Service Bus explorer for macOS, Linux and Windows. Built with JavaFX: browse queues, topics and subscriptions, send, peek and purge messages, resubmit dead-letters, and connect with namespace or entity-scoped connection strings, even without the Manage right. Inspired by the [Service Bus Explorer](https://github.com/paolosalvatori/servicebusexplorer).
 
-Also available as an **IntelliJ plugin** with its own tool window, so you can work with your queues and topics right inside the IDE – including remote development setups.
+Also available as an **IntelliJ plugin** with its own tool window, so you can work with your queues and topics right inside the IDE – including remote development setups. Install it directly from the
+[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36538-asb-explorer).
 
 ![ASB Explorer](desktop/src/main/resources/com/github/hirtenfelder/asbexplorer/icons/app-128.png)
 
@@ -12,7 +13,8 @@ Also available as an **IntelliJ plugin** with its own tool window, so you can wo
 
 Installers and the IntelliJ plugin are available under
 [Releases](https://github.com/hirtenfelder/ASBExplorer/releases/latest). The installers include
-their own Java runtime – **no Java installation is required**.
+their own Java runtime – **no Java installation is required**. The IntelliJ plugin can also be installed
+directly from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36538-asb-explorer).
 
 Current version **1.0.0**:
 
@@ -24,7 +26,7 @@ Current version **1.0.0**:
 | Linux, x64 – Fedora, openSUSE, RHEL, … | [ASBExplorer-1.0.0-linux-x64.rpm](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-linux-x64.rpm) |
 | Linux, ARM64 – Debian, Ubuntu, Raspberry Pi OS, … | [ASBExplorer-1.0.0-linux-aarch64.deb](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-linux-aarch64.deb) |
 | Linux, ARM64 – Fedora, openSUSE, RHEL, … | [ASBExplorer-1.0.0-linux-aarch64.rpm](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-1.0.0-linux-aarch64.rpm) |
-| IntelliJ plugin (IDE 2026.3+) | [ASBExplorer-IntelliJ-1.0.0.zip](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-IntelliJ-1.0.0.zip) |
+| IntelliJ plugin (IDE 2026.3+) | [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36538-asb-explorer) or [ASBExplorer-IntelliJ-1.0.0.zip](https://github.com/hirtenfelder/ASBExplorer/releases/download/release%2F1.0.0/ASBExplorer-IntelliJ-1.0.0.zip) |
 
 ### Installation
 
@@ -53,7 +55,8 @@ sudo dnf install ./ASBExplorer-1.0.0-linux-x64.rpm   # Fedora, RHEL, …
 
 The application is then available in the menu under *Development* (installed to `/opt/asbexplorer`).
 
-**IntelliJ plugin** – **Settings → Plugins → ⚙️ → Install Plugin from Disk…** and select the ZIP file, see
+**IntelliJ plugin** – **Settings → Plugins → Marketplace**, search for **ASB Explorer** and click
+**Install**; alternatively **⚙️ → Install Plugin from Disk…** with the ZIP file, see
 [Installing the plugin](#installing-the-plugin).
 
 ## User interface
@@ -238,7 +241,12 @@ For releases, the plugin is built automatically by the [release workflow](#insta
 
 ### Installing the plugin
 
-1. **Settings → Plugins → ⚙️ → Install Plugin from Disk…** and select the ZIP file.
+1. **From the JetBrains Marketplace (recommended):** **Settings → Plugins → Marketplace**, search for
+   **ASB Explorer** and click **Install** – or use **Install to IDE** on the
+   [plugin page](https://plugins.jetbrains.com/plugin/36538-asb-explorer). Updates are then offered by the IDE automatically.
+
+   **From disk:** **Settings → Plugins → ⚙️ → Install Plugin from Disk…** and select the ZIP file from the
+   [Releases](https://github.com/hirtenfelder/ASBExplorer/releases/latest).
 2. Open the **ASB Explorer** tool window and click **Connect…**.
 
 With remote development (JetBrains Gateway, Cloud Workstations), install the plugin on the **host**
